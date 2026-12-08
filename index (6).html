@@ -1,0 +1,3527 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f172a">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>مِدُو نِتْجِر — موسوعة ومحلل الهيروغليفية والتاريخ المصري القديم</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Noto+Sans+Egyptian+Hieroglyphs&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --bg-deep: #070d19;
+            --bg-surface: #0e172a;
+            --bg-card: #131f38;
+            --bg-card-hover: #192949;
+            --gold-bright: #f5d061;
+            --gold-main: #d4af37;
+            --gold-dim: rgba(212, 175, 55, 0.22);
+            --turquoise: #2dd4bf;
+            --text-main: #f8fafc;
+            --text-papyrus: #e8dec8;
+            --text-muted: #94a3b8;
+            --border-subtle: rgba(255, 255, 255, 0.09);
+            --success: #34d399;
+            --danger: #f87171;
+            --radius-lg: 18px;
+            --radius-md: 12px;
+            --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.35);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+            background: radial-gradient(circle at top, #12203d 0%, var(--bg-deep) 60%);
+            color: var(--text-main);
+            min-height: 100vh;
+            line-height: 1.65;
+        }
+
+        .hiero {
+            font-family: 'Noto Sans Egyptian Hieroglyphs', 'Segoe UI Historic', sans-serif;
+            line-height: 1.3;
+        }
+
+        .en-text {
+            font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+            direction: ltr;
+            unicode-bidi: isolate;
+        }
+
+        .translit {
+            font-family: 'Cairo', system-ui, sans-serif;
+            direction: ltr;
+            unicode-bidi: isolate;
+            font-weight: 700;
+        }
+
+        .app-header {
+            background: rgba(10, 18, 34, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--gold-dim);
+            position: sticky;
+            top: 0;
+            z-index: 60;
+        }
+
+        .header-inner {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 12px 18px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-glyph {
+            font-size: 2rem;
+            color: var(--gold-bright);
+            background: var(--gold-dim);
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            border: 1px solid rgba(245, 208, 97, 0.35);
+        }
+
+        .brand-title {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--gold-bright);
+        }
+
+        .brand-sub {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .nav-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .nav-btn {
+            background: transparent;
+            color: var(--text-muted);
+            border: 1px solid transparent;
+            padding: 7px 12px;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.84rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .nav-btn:hover {
+            color: var(--text-main);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-btn.active {
+            color: #091120;
+            background: linear-gradient(135deg, var(--gold-bright), var(--gold-main));
+            border-color: var(--gold-bright);
+        }
+
+        .main-container {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 22px 18px 56px;
+        }
+
+        .tab-panel {
+            display: none;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            box-shadow: var(--shadow-soft);
+            margin-bottom: 18px;
+        }
+
+        .section-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--gold-bright);
+        }
+
+        .section-desc {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+
+        .btn {
+            background: var(--bg-surface);
+            color: var(--text-main);
+            border: 1px solid var(--border-subtle);
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.84rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn:hover {
+            background: var(--bg-card-hover);
+            border-color: rgba(245, 208, 97, 0.4);
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold-bright), var(--gold-main));
+            color: #091120;
+            border: none;
+        }
+
+        .btn-gold:hover {
+            filter: brightness(1.06);
+        }
+
+        .btn-teal {
+            background: rgba(45, 212, 191, 0.14);
+            color: var(--turquoise);
+            border-color: rgba(45, 212, 191, 0.35);
+        }
+
+        .input-control, .select-control {
+            width: 100%;
+            background: var(--bg-surface);
+            color: var(--text-main);
+            border: 1px solid var(--border-subtle);
+            border-radius: 11px;
+            padding: 10px 13px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .input-control:focus, .select-control:focus {
+            border-color: var(--gold-main);
+        }
+
+        .hero-box {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.14), rgba(45, 212, 191, 0.08));
+            border: 1px solid rgba(245, 208, 97, 0.28);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            margin-bottom: 20px;
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 20px;
+            align-items: center;
+        }
+
+        @media (max-width: 900px) {
+            .hero-box { grid-template-columns: 1fr; }
+        }
+
+        .hero-hiero-banner {
+            font-size: 2.3rem;
+            color: var(--gold-bright);
+            background: rgba(7, 13, 25, 0.65);
+            border: 1px solid var(--gold-dim);
+            border-radius: 14px;
+            padding: 14px 18px;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .stats-strip {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .stat-tile {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 14px;
+            text-align: center;
+        }
+
+        .stat-num {
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: var(--gold-bright);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .analyzer-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 1fr;
+            gap: 18px;
+        }
+
+        @media (max-width: 980px) {
+            .analyzer-grid { grid-template-columns: 1fr; }
+        }
+
+        .hiero-textarea {
+            width: 100%;
+            min-height: 125px;
+            background: var(--bg-surface);
+            color: var(--gold-bright);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            border-radius: 14px;
+            padding: 14px;
+            font-size: 2.1rem;
+            outline: none;
+            resize: vertical;
+        }
+
+        .presets-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 10px 0 14px;
+        }
+
+        .preset-chip {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 6px 11px;
+            font-family: inherit;
+            font-size: 0.8rem;
+            color: var(--text-papyrus);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .preset-chip:hover {
+            border-color: var(--gold-main);
+            color: var(--gold-bright);
+        }
+
+        .word-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 14px;
+            margin-bottom: 12px;
+        }
+
+        .word-card-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .word-hiero-main {
+            font-size: 1.9rem;
+            color: var(--gold-bright);
+        }
+
+        .grammar-tag {
+            background: rgba(212, 175, 55, 0.15);
+            color: var(--gold-bright);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 0.76rem;
+            font-weight: 700;
+        }
+
+        .word-meaning-row {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 4px;
+        }
+
+        .word-phonetic-row {
+            font-size: 0.84rem;
+            color: var(--turquoise);
+            margin-bottom: 8px;
+        }
+
+        .signs-decomposition {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px dashed rgba(255, 255, 255, 0.1);
+        }
+
+        .decomp-chip {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 6px 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 78px;
+        }
+
+        .decomp-chip .g-sym { font-size: 1.45rem; color: var(--gold-bright); }
+        .decomp-chip .g-cod { font-size: 0.72rem; color: var(--turquoise); font-weight: 700; }
+        .decomp-chip .g-typ { font-size: 0.68rem; color: var(--text-muted); text-align: center; }
+
+        .gardiner-cat-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 12px;
+            max-height: 112px;
+            overflow-y: auto;
+            padding: 4px;
+            background: var(--bg-surface);
+            border-radius: 12px;
+            border: 1px solid var(--border-subtle);
+        }
+
+        .g-cat-btn {
+            background: transparent;
+            color: var(--text-muted);
+            border: 1px solid transparent;
+            border-radius: 8px;
+            padding: 5px 10px;
+            font-family: inherit;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .g-cat-btn.active {
+            background: var(--gold-dim);
+            color: var(--gold-bright);
+            border-color: rgba(245, 208, 97, 0.4);
+        }
+
+        .g-cat-btn.special-tab {
+            color: var(--turquoise);
+        }
+
+        .gardiner-signs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(86px, 1fr));
+            gap: 8px;
+            max-height: 310px;
+            overflow-y: auto;
+            padding: 4px;
+        }
+
+        .g-key {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 11px;
+            padding: 8px 6px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            cursor: pointer;
+            transition: 0.16s ease;
+        }
+
+        .g-key:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--gold-main);
+            transform: translateY(-2px);
+        }
+
+        .g-key .sym { font-size: 1.65rem; color: var(--gold-bright); }
+        .g-key .cod { font-size: 0.7rem; color: var(--turquoise); font-weight: 700; }
+        .g-key .dsc {
+            font-size: 0.67rem;
+            color: var(--text-muted);
+            text-align: center;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 100%;
+        }
+
+        .sign-inspector {
+            background: var(--bg-surface);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 12px;
+            padding: 12px;
+            margin-top: 12px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .inspector-glyph {
+            font-size: 2.4rem;
+            color: var(--gold-bright);
+            min-width: 58px;
+            text-align: center;
+        }
+
+        .dict-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+            gap: 12px;
+        }
+
+        .lex-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .lex-card:hover {
+            border-color: var(--gold-main);
+            transform: translateY(-2px);
+        }
+
+        .badge-pill {
+            font-size: 0.72rem;
+            padding: 2px 9px;
+            border-radius: 999px;
+            background: rgba(45, 212, 191, 0.14);
+            color: var(--turquoise);
+            font-weight: 700;
+        }
+
+        .badge-gold {
+            background: rgba(245, 208, 97, 0.16);
+            color: var(--gold-bright);
+        }
+
+        .custom-form-panel {
+            display: none;
+            background: var(--bg-surface);
+            border: 1px solid rgba(245, 208, 97, 0.35);
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+
+        .custom-form-panel.open {
+            display: block;
+        }
+
+        .form-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .epigraphy-grid {
+            display: grid;
+            grid-template-columns: 1.25fr 1fr;
+            gap: 18px;
+        }
+
+        @media (max-width: 980px) {
+            .epigraphy-grid { grid-template-columns: 1fr; }
+        }
+
+        .canvas-stage {
+            background: #060a13;
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 10px;
+            min-height: 310px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #epigraphy-canvas {
+            max-width: 100%;
+            border-radius: 10px;
+            cursor: crosshair;
+        }
+
+        #epigraphy-video {
+            max-width: 100%;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .filter-sliders {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin-top: 12px;
+            background: var(--bg-surface);
+            padding: 12px;
+            border-radius: 12px;
+        }
+
+        .pins-list {
+            max-height: 230px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            margin: 10px 0;
+        }
+
+        .pin-row {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 8px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .quiz-box {
+            max-width: 760px;
+            margin: 0 auto;
+        }
+
+        .quiz-glyph-display {
+            font-size: 3.4rem;
+            color: var(--gold-bright);
+            text-align: center;
+            margin: 12px 0;
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        @media (max-width: 640px) {
+            .quiz-options { grid-template-columns: 1fr; }
+        }
+
+        .quiz-opt-btn {
+            background: var(--bg-surface);
+            color: var(--text-main);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 12px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .quiz-opt-btn:hover:not(:disabled) {
+            border-color: var(--gold-main);
+            background: var(--bg-card-hover);
+        }
+
+        .quiz-opt-btn.correct {
+            background: rgba(52, 211, 153, 0.2);
+            border-color: var(--success);
+            color: #a7f3d0;
+        }
+
+        .quiz-opt-btn.wrong {
+            background: rgba(248, 113, 113, 0.2);
+            border-color: var(--danger);
+            color: #fecaca;
+        }
+
+        .sub-tabs-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .sub-tab-btn {
+            background: var(--bg-surface);
+            color: var(--text-muted);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 8px 14px;
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .sub-tab-btn.active {
+            background: linear-gradient(135deg, var(--gold-bright), var(--gold-main));
+            color: #091120;
+            border-color: var(--gold-bright);
+        }
+
+        .era-banner {
+            background: linear-gradient(135deg, rgba(45, 212, 191, 0.1), rgba(212, 175, 55, 0.1));
+            border: 1px solid rgba(245, 208, 97, 0.25);
+            border-radius: 14px;
+            padding: 14px 18px;
+            margin-bottom: 16px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .dynasty-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+
+        .dynasty-header {
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.02);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .dynasty-header:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .kings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+            gap: 10px;
+            padding: 14px;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .king-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .king-item:hover, .king-item.selected {
+            border-color: var(--gold-bright);
+            background: var(--bg-card-hover);
+        }
+
+        .detail-spotlight-box {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.12), rgba(19, 31, 56, 0.95));
+            border: 1px solid rgba(245, 208, 97, 0.45);
+            border-radius: 16px;
+            padding: 18px;
+            margin-top: 14px;
+        }
+
+        .profiles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+            gap: 14px;
+        }
+
+        .profile-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .profile-card:hover {
+            border-color: var(--gold-main);
+            transform: translateY(-2px);
+        }
+
+        .video-box {
+            background: #060b14;
+            border: 1px dashed rgba(245, 208, 97, 0.35);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+
+        .video-placeholder {
+            padding: 26px 14px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.84rem;
+        }
+
+        .lecture-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+
+        .level-passed-tag {
+            background: rgba(52, 211, 153, 0.16);
+            color: var(--success);
+            border: 1px solid rgba(52, 211, 153, 0.35);
+            border-radius: 999px;
+            padding: 3px 10px;
+            font-size: 0.76rem;
+            font-weight: 700;
+        }
+
+        .toast-msg {
+            position: fixed;
+            bottom: 22px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: #0f172a;
+            color: var(--gold-bright);
+            border: 1px solid var(--gold-main);
+            padding: 10px 18px;
+            border-radius: 12px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.25s ease;
+            z-index: 100;
+        }
+
+        .toast-msg.visible {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+<header class="app-header">
+    <div class="header-inner">
+        <div class="brand">
+            <div class="brand-glyph hiero">𓂋𓏏𓏤</div>
+            <div>
+                <div class="brand-title">مِدُو نِتْجِر <span class="en-text" style="font-size:0.85rem; color:var(--turquoise);">Medu Netjer</span></div>
+                <div class="brand-sub">المحلل الصرفي والنحوي • قائمة جاردنر • القاموس • الملوك والملكات • معمل النقوش</div>
+            </div>
+        </div>
+
+        <nav class="nav-bar" id="main-nav">
+            <button class="nav-btn active" data-tab="tab-home">الرئيسية</button>
+            <button class="nav-btn" data-tab="tab-analyzer">المحلل وجاردنر</button>
+            <button class="nav-btn" data-tab="tab-dictionary">القاموس</button>
+            <button class="nav-btn" data-tab="tab-epigraphy">معمل النقوش</button>
+            <button class="nav-btn" data-tab="tab-kings">ملوك مصر</button>
+            <button class="nav-btn" data-tab="tab-queens">أهم ملكات مصر الفرعونية</button>
+            <button class="nav-btn" data-tab="tab-deities">الآلهة</button>
+            <button class="nav-btn" data-tab="tab-films">أفلام AI</button>
+            <button class="nav-btn" data-tab="tab-course">كورس الهيروغليفية</button>
+            <button class="nav-btn" data-tab="tab-quiz">اختبار سريع</button>
+        </nav>
+    </div>
+</header>
+
+<main class="main-container">
+
+    <!-- 1. الرئيسية -->
+    <section id="tab-home" class="tab-panel active">
+        <div class="hero-box">
+            <div>
+                <span class="badge-pill badge-gold">منصة دراسية وتفاعلية متكاملة</span>
+                <h1 style="font-size:1.75rem; font-weight:800; color:#fff; margin:10px 0 8px;">
+                    اقرأ وحلّل <span style="color:var(--gold-bright);">كلمات الإله</span> والتاريخ المصري القديم بدقة
+                </h1>
+                <p style="color:var(--text-papyrus); font-size:0.94rem; margin-bottom:16px;">
+                    تحليل صرفي ونحوي للكلمات والجمل والضمائر وحروف الجر، لوحة رموز جاردنر التفاعلية، قاموس عربي/إنجليزي/نسخ صوتي موسّع، معمل ترجمة دبابيس النقوش، وتسلسل العصور والأسر والملوك والملكات.
+                </p>
+                <div style="display:flex; flex-wrap:wrap; gap:10px;">
+                    <button class="btn btn-gold" onclick="switchTab('tab-analyzer')">ابدأ التحليل والكتابة</button>
+                    <button class="btn btn-teal" onclick="switchTab('tab-kings'); openKingsChronologyView();">سجل ملوك مصر</button>
+                    <button class="btn" onclick="switchTab('tab-queens'); focusQueensList();">أهم ملكات مصر الفرعونية</button>
+                    <button class="btn" onclick="switchTab('tab-epigraphy')">معمل النقوش</button>
+                </div>
+            </div>
+            <div>
+                <div class="hero-hiero-banner hiero">𓋹 𓈖 𓐍 • 𓄤 𓆑 𓂋 • 𓌰 𓂋 𓇌</div>
+                <div style="background:rgba(7,13,25,0.55); border:1px solid var(--border-subtle); border-radius:12px; padding:12px; font-size:0.86rem; color:var(--text-muted);">
+                    <strong style="color:var(--turquoise);">قاعدة القراءة الأساسية:</strong> اتبع دائماً اتجاه وجوه الكائنات الحية (الطيور، البشر، الحيوانات) لتحديد بداية القراءة، ولاحظ التقديم التشريفي لأسماء الملوك والآلهة.
+                </div>
+            </div>
+        </div>
+
+        <div class="stats-strip">
+            <div class="stat-tile">
+                <div class="stat-num" id="home-signs-count">46</div>
+                <div class="stat-label">علامة مصنفة في جاردنر</div>
+            </div>
+            <div class="stat-tile">
+                <div class="stat-num" id="home-dict-count">55</div>
+                <div class="stat-label">مدخل في القاموس الأساسي</div>
+            </div>
+            <div class="stat-tile">
+                <div class="stat-num">7</div>
+                <div class="stat-label">عصور تاريخية مرتبة</div>
+            </div>
+            <div class="stat-tile">
+                <div class="stat-num">13</div>
+                <div class="stat-label">ملكة فرعونية بارزة</div>
+            </div>
+            <div class="stat-tile">
+                <div class="stat-num">12</div>
+                <div class="stat-label">معبوداً مصرياً قديماً</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. المحلل الصرفي والنحوي ولوحة جاردنر -->
+    <section id="tab-analyzer" class="tab-panel">
+        <div class="analyzer-grid">
+            <div class="card">
+                <div class="section-head">
+                    <div>
+                        <h2 class="section-title">المحلل الصرفي والنحوي</h2>
+                        <div class="section-desc">يكشف الكلمات والضمائر وحروف الجر والتراكيب ويفكك كل علامة</div>
+                    </div>
+                    <button class="btn" onclick="toggleReadingDirection()">
+                        <span>اتجاه القراءة:</span>
+                        <span id="dir-text" style="color:var(--turquoise);">من اليسار إلى اليمين (→)</span>
+                    </button>
+                </div>
+
+                <textarea id="hiero-textarea" class="hiero-textarea hiero" dir="ltr" placeholder="اكتب أو اختر علامات هيروغليفية هنا مثل: 𓇋𓅪𓀀𓌰𓂋𓍰"></textarea>
+
+                <div class="presets-row">
+                    <button class="preset-chip" onclick="loadClassicText('𓇋𓅪𓀀𓌰𓂋𓍰')">أنا أحبك (ỉw.ỉ mr.k)</button>
+                    <button class="preset-chip" onclick="loadClassicText('𓄤𓆑𓂋')">جميل / طيب (nfr)</button>
+                    <button class="preset-chip" onclick="loadClassicText('𓋹𓈖𓐍')">حياة / يحيا (ꜥnḫ)</button>
+                    <button class="preset-chip" onclick="loadClassicText('𓊵𓏏𓊪 𓊨𓁹')">قربان لأوزيريس</button>
+                    <button class="preset-chip" onclick="loadClassicText('𓅓 𓉐')">في البيت (m pr)</button>
+                </div>
+
+                <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+                    <button class="btn btn-gold" onclick="analyzeHieroText()">تحليل النص</button>
+                    <button class="btn" onclick="insertToken(' ')">مسافة</button>
+                    <button class="btn" onclick="backspaceInput()">حذف رمز</button>
+                    <button class="btn" onclick="copyElementValue('hiero-textarea')">نسخ الرموز</button>
+                    <button class="btn" onclick="resetAnalyzer()">تفريغ</button>
+                </div>
+
+                <input type="text" id="reverse-search-input" class="input-control" placeholder="بحث عكسي بالعربية أو الإنجليزية أو النسخ الصوتي (مثال: حياة، أحبك، nfr، life)..." />
+
+                <div style="margin-top:16px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                        <strong style="color:var(--gold-bright);">نتائج التحليل والتفكيك</strong>
+                        <button class="btn" style="padding:5px 10px; font-size:0.78rem;" onclick="copyAnalysisSummary()">نسخ التحليل</button>
+                    </div>
+                    <div id="analysis-results"></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="section-head">
+                    <div>
+                        <h2 class="section-title">لوحة مفاتيح قائمة جاردنر</h2>
+                        <div class="section-desc">انقر على أي علامة لفحصها وإدراجها مباشرة في المحلل</div>
+                    </div>
+                </div>
+
+                <div id="gardiner-cat-tabs" class="gardiner-cat-tabs"></div>
+                <input type="text" id="gardiner-search" class="input-control" style="margin-bottom:10px;" placeholder="ابحث بكود العلامة (A1, D21, G5...) أو النطق أو المعنى..." />
+                <div id="gardiner-signs-grid" class="gardiner-signs-grid"></div>
+
+                <div class="sign-inspector" id="sign-inspector">
+                    <div class="inspector-glyph hiero" id="insp-glyph">𓄤</div>
+                    <div style="font-size:0.84rem;">
+                        <div><strong style="color:var(--gold-bright);" id="insp-code">F35</strong> • <span class="badge-pill" id="insp-type">ثلاثي الصوت (Triliteral)</span></div>
+                        <div style="margin-top:4px;">النطق / القيمة: <span class="translit" style="color:var(--turquoise);" id="insp-phonetic">nfr</span></div>
+                        <div style="color:var(--text-papyrus); margin-top:2px;" id="insp-meaning">قلب وقصبة هوائية (جميل، طيب، كامل، سعيد)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. القاموس الموسع -->
+    <section id="tab-dictionary" class="tab-panel">
+        <div class="card">
+            <div class="section-head">
+                <div>
+                    <h2 class="section-title">القاموس الهيروغليفي الموسّع</h2>
+                    <div class="section-desc" id="dict-stats-text">جاري تحميل القاموس...</div>
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                    <button class="btn btn-gold" onclick="toggleCustomForm()">+ إضافة مفردة</button>
+                    <button class="btn" onclick="exportCustomLexicon()">تصدير JSON</button>
+                    <label class="btn" style="cursor:pointer;">
+                        استيراد JSON
+                        <input type="file" accept=".json" style="display:none;" onchange="importCustomLexicon(event)" />
+                    </label>
+                </div>
+            </div>
+
+            <div id="custom-entry-form" class="custom-form-panel">
+                <div style="font-weight:800; color:var(--gold-bright); margin-bottom:10px;">إضافة مفردة جديدة إلى قاموسك الخاص</div>
+                <div class="form-grid-3">
+                    <input type="text" id="new-hiero" class="input-control hiero" placeholder="الرموز الهيروغليفية (مثال: 𓄤𓆑𓂋)" />
+                    <input type="text" id="new-translit" class="input-control" placeholder="النسخ الصوتي (مثال: nfr)" />
+                    <input type="text" id="new-arabic" class="input-control" placeholder="المعنى بالعربية" />
+                    <input type="text" id="new-english" class="input-control" placeholder="English meaning" />
+                    <input type="text" id="new-grammar" class="input-control" placeholder="النوع النحوي (صفة / فعل / اسم...)" />
+                </div>
+                <button class="btn btn-gold" onclick="saveCustomEntry()">حفظ المفردة</button>
+            </div>
+
+            <div style="display:grid; grid-template-columns: 1.5fr 1fr; gap:10px; margin-bottom:16px;">
+                <input type="text" id="dict-query" class="input-control" placeholder="ابحث بالعربية أو الإنجليزية أو النسخ الصوتي أو الرمز..." />
+                <select id="dict-cat-filter" class="select-control">
+                    <option value="all">جميع التصنيفات</option>
+                    <option value="أفعال">الأفعال</option>
+                    <option value="صفات">الصفات</option>
+                    <option value="الضمائر والأدوات وحروف الجر">الضمائر والأدوات وحروف الجر</option>
+                    <option value="جمل وعبارات">الجمل والعبارات</option>
+                    <option value="الأعمال والمهن">الأعمال والمهن</option>
+                    <option value="الألوان">الألوان</option>
+                    <option value="الأسرة والطبيعة والرموز">الأسرة والطبيعة والرموز</option>
+                    <option value="مفرداتي الخاصة">مفرداتي الخاصة</option>
+                </select>
+            </div>
+
+            <div id="dict-cards-container" class="dict-grid"></div>
+        </div>
+    </section>
+
+    <!-- 4. معمل النقوش والترجمة الفعلية -->
+    <section id="tab-epigraphy" class="tab-panel">
+        <div class="epigraphy-grid">
+            <div class="card">
+                <div class="section-head">
+                    <div>
+                        <h2 class="section-title">معمل صور النقوش والترجمة</h2>
+                        <div class="section-desc">ارفع صورة نقش أو استخدم الكاميرا ثم انقر لوضع دبابيس مرتبطة برموز جاردنر</div>
+                    </div>
+                </div>
+
+                <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+                    <button class="btn btn-gold" onclick="loadSampleStela()">لوحة نقش تجريبية</button>
+                    <label class="btn btn-teal" style="cursor:pointer;">
+                        رفع صورة نقش
+                        <input type="file" accept="image/*" style="display:none;" onchange="loadEpigraphyUpload(event)" />
+                    </label>
+                    <button class="btn" onclick="startEpigraphyCamera()">تشغيل الكاميرا</button>
+                    <button class="btn" onclick="snapCameraFrame()">التقاط لقطة</button>
+                </div>
+
+                <div class="canvas-stage">
+                    <canvas id="epigraphy-canvas"></canvas>
+                    <video id="epigraphy-video" autoplay playsinline></video>
+                </div>
+
+                <div class="filter-sliders">
+                    <div>
+                        <label style="font-size:0.78rem; color:var(--text-muted);">التباين: <span id="val-contrast">120%</span></label>
+                        <input type="range" id="filter-contrast" min="50" max="220" value="120" style="width:100%;" oninput="applyEpigraphyFilters()" />
+                    </div>
+                    <div>
+                        <label style="font-size:0.78rem; color:var(--text-muted);">السطوع: <span id="val-brightness">105%</span></label>
+                        <input type="range" id="filter-brightness" min="50" max="180" value="105" style="width:100%;" oninput="applyEpigraphyFilters()" />
+                    </div>
+                    <div>
+                        <label style="font-size:0.78rem; color:var(--text-muted);">تدرج رمادي: <span id="val-gray">0%</span></label>
+                        <input type="range" id="filter-gray" min="0" max="100" value="0" style="width:100%;" oninput="applyEpigraphyFilters()" />
+                    </div>
+                    <div style="display:flex; align-items:flex-end; gap:6px;">
+                        <button class="btn" style="padding:6px 10px; font-size:0.78rem;" onclick="toggleInvertFilter()">عكس الألوان</button>
+                        <button class="btn" style="padding:6px 10px; font-size:0.78rem;" onclick="resetEpigraphyFilters()">ضبط</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 style="font-size:1.05rem; font-weight:800; color:var(--gold-bright); margin-bottom:10px;">ربط الدبابيس والترجمة المباشرة</h3>
+
+                <label style="font-size:0.8rem; color:var(--text-muted); display:block; margin-bottom:6px;">اختر رمز جاردنر للدبوس الجديد أو لتحديث آخر دبوس:</label>
+                <div style="display:flex; gap:8px; margin-bottom:10px;">
+                    <select id="pin-sign-selector" class="select-control hiero" onchange="updateSelectedPinPreview()"></select>
+                    <button class="btn" onclick="assignSignToLastPin()">تطبيق على الأخير</button>
+                </div>
+
+                <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                    <button class="btn" onclick="insertSpaceInPins()">+ فاصل كلمة</button>
+                    <button class="btn" onclick="undoLastPin()">تراجع</button>
+                    <button class="btn" onclick="clearEpigraphyPins()">مسح الكل</button>
+                </div>
+
+                <div id="pins-list" class="pins-list"></div>
+
+                <div style="background:var(--bg-surface); border:1px solid rgba(245,208,97,0.3); border-radius:12px; padding:12px;">
+                    <div style="font-size:0.78rem; color:var(--text-muted);">النص الهيروغليفي المفرّغ:</div>
+                    <div id="transcribed-line" class="hiero" style="font-size:1.85rem; color:var(--gold-bright); min-height:42px; margin:4px 0 8px;">—</div>
+                    <div id="lab-live-phonetic" style="font-size:0.84rem; color:var(--turquoise); margin-bottom:4px;">النطق الصوتي: —</div>
+                    <div id="lab-live-arabic" style="font-size:0.9rem; font-weight:700; color:#fff; margin-bottom:4px;">الترجمة العربية: —</div>
+                    <div id="lab-live-english" style="font-size:0.84rem; color:#cbd5e1; margin-bottom:10px;">English Translation: —</div>
+                    <button class="btn btn-gold" style="width:100%; justify-content:center;" onclick="sendTranscriptionToAnalyzer()">إرسال النص إلى المحلل الصرفي</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. ملوك مصر -->
+    <section id="tab-kings" class="tab-panel">
+        <div class="card">
+            <div class="section-head">
+                <div>
+                    <h2 class="section-title">سجل ملوك مصر بالترتيب الزمني</h2>
+                    <div class="section-desc">العصور ⬅️ الأسر ⬅️ الملوك — انقر على أي ملك لعرض النبذة وأهم المعلومات</div>
+                </div>
+                <button class="btn btn-teal" onclick="openKingsChronologyView()">إعادة ضبط التسلسل من البداية</button>
+            </div>
+
+            <div id="kings-eras-tabs" class="sub-tabs-bar"></div>
+            <input type="text" id="kings-search" class="input-control" style="margin-bottom:14px;" placeholder="ابحث باسم الملك بالعربية أو الإنجليزية أو النسخ الصوتي أو الأسرة..." />
+
+            <div id="kings-era-banner" class="era-banner"></div>
+            <div id="kings-dynasties-container"></div>
+            <div id="king-detail-spotlight"></div>
+        </div>
+    </section>
+
+    <!-- 6. أهم ملكات مصر الفرعونية -->
+    <section id="tab-queens" class="tab-panel">
+        <div class="card">
+            <div class="section-head">
+                <div>
+                    <h2 class="section-title">أهم ملكات مصر الفرعونية</h2>
+                    <div class="section-desc">انقر على أي ملكة لعرض نبذتها الكاملة وقصتها والأسرة التي تنتمي إليها</div>
+                </div>
+            </div>
+
+            <input type="text" id="queens-search" class="input-control" style="margin-bottom:14px;" placeholder="ابحث باسم الملكة أو الأسرة أو اللقب..." />
+            <div id="queen-detail-spotlight"></div>
+            <div id="queens-grid" class="profiles-grid"></div>
+        </div>
+    </section>
+
+    <!-- 7. الآلهة -->
+    <section id="tab-deities" class="tab-panel">
+        <div class="card">
+            <div class="section-head">
+                <div>
+                    <h2 class="section-title">دليل المعبودات المصرية القديمة</h2>
+                    <div class="section-desc">انقر على بطاقة أي معبود لتحليل رمزه في المحلل الصرفي</div>
+                </div>
+            </div>
+            <input type="text" id="deities-search" class="input-control" style="margin-bottom:14px;" placeholder="ابحث باسم المعبود أو مجاله أو وصفه..." />
+            <div id="deities-grid" class="profiles-grid"></div>
+        </div>
+    </section>
+
+    <!-- 8. أفلام AI -->
+    <section id="tab-films" class="tab-panel">
+        <div class="card">
+            <div class="section-head">
+                <div>
+                    <h2 class="section-title">أفلام ومشاهد قصيرة (AI)</h2>
+                    <div class="section-desc">سيناريوهات ومشاهد أسطورية وتاريخية مع إمكانية ربط فيديو MP4 مباشر لكل عمل</div>
+                </div>
+            </div>
+            <div id="ai-films-grid" class="profiles-grid"></div>
+        </div>
+    </section>
+
+    <!-- 9. كورس الهيروغليفية -->
+    <section id="tab-course" class="tab-panel">
+        <div class="card">
+            <div class="section-head">
+                <div>
+                    <h2 class="section-title">كورس تعلم الهيروغليفية خطوة بخطوة</h2>
+                    <div class="section-desc">دروس منظمة من العلامات الصوتية والتركيب حتى قراءة الجمل والصيغ الأثرية</div>
+                </div>
+                <span class="badge-pill badge-gold" id="course-progress-badge">المستويات المجتازة: 0 / 3</span>
+            </div>
+
+            <div id="course-levels-tabs" class="sub-tabs-bar"></div>
+            <div id="course-level-content"></div>
+        </div>
+    </section>
+
+    <!-- 10. اختبار سريع -->
+    <section id="tab-quiz" class="tab-panel">
+        <div class="card quiz-box">
+            <div class="section-head">
+                <div>
+                    <h2 class="section-title">الاختبار التفاعلي السريع</h2>
+                    <div class="section-desc">اختبر حفظك للعلامات، الترجمة، والتصنيف الوظيفي</div>
+                </div>
+                <select id="quiz-mode-select" class="select-control" style="width:auto;" onchange="generateQuizQuestion()">
+                    <option value="phonetic">القيمة الصوتية وكود جاردنر</option>
+                    <option value="translation">ترجمة الكلمات والعبارات</option>
+                    <option value="type">النوع الوظيفي للعلامة</option>
+                </select>
+            </div>
+
+            <div class="stats-strip" style="margin-bottom:12px;">
+                <div class="stat-tile">
+                    <div class="stat-num" id="quiz-score">0</div>
+                    <div class="stat-label">الإجابات الصحيحة</div>
+                </div>
+                <div class="stat-tile">
+                    <div class="stat-num" id="quiz-total">0</div>
+                    <div class="stat-label">إجمالي الأسئلة</div>
+                </div>
+                <div class="stat-tile">
+                    <div class="stat-num" id="quiz-streak">0 🔥</div>
+                    <div class="stat-label">سلسلة النجاح</div>
+                </div>
+            </div>
+
+            <div style="background:var(--bg-surface); border:1px solid var(--border-subtle); border-radius:16px; padding:18px;">
+                <div style="text-align:center; font-size:0.82rem; color:var(--turquoise); font-weight:700;" id="quiz-category-hint"></div>
+                <div class="quiz-glyph-display hiero" id="quiz-prompt-glyph">𓄤</div>
+                <div style="text-align:center; font-size:1.05rem; font-weight:800; color:#fff;" id="quiz-prompt-text"></div>
+                <div id="quiz-options" class="quiz-options"></div>
+                <div id="quiz-feedback" style="text-align:center; margin-top:12px; font-weight:800; min-height:24px;"></div>
+            </div>
+
+            <div style="margin-top:14px; text-align:center;">
+                <button class="btn btn-gold" onclick="generateQuizQuestion()">سؤال جديد</button>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<div id="toast-msg" class="toast-msg"></div>
+
+<script>
+/**
+ * ============================================================================
+ * 1. بيانات قائمة جاردنر وبناء الفهارس
+ * ============================================================================
+ */
+const GARDINER_DATA = [
+    {
+        code: 'A',
+        name: 'A • الإنسان وأحواله',
+        signs: [
+            { g: '𓀀', c: 'A1', t: 'مخصص (Determinative)', p: 'z / s', m: 'رجل جالس (يخصص أسماء الرجال والضمائر والمسميات البشرية)' },
+            { g: '𓀁', c: 'A2', t: 'مخصص (Determinative)', p: 'wšd / snỉ', m: 'رجل يضع يده على فمه (الأكل، الشرب، الكلام، الصمت، التفكير)' },
+            { g: '𓀢', c: 'A17', t: 'مخصص (Determinative)', p: 'šrỉ / nḏs', m: 'طفل جالس يضع إصبعه في فمه (الصغر، الطفولة، الضعف)' },
+            { g: '𓀭', c: 'A40', t: 'علامة رمزية / مخصص', p: 'nṯr / ỉw', m: 'إله جالس بلحية مقدسة (الإله، المعبود، الكينونة الإلهية)' },
+            { g: '𓁐', c: 'B1', t: 'مخصص (Determinative)', p: 'ḥmt / zt', m: 'امرأة جالسة (يخصص أسماء النساء والألقاب والصفات النسائية)' },
+            { g: '𓁿', c: 'C2', t: 'علامة رمزية (Ideogram)', p: 'Rꜥ', m: 'إله برأس صقر وقرص شمس (رع / معبود شمسي)' }
+        ]
+    },
+    {
+        code: 'D',
+        name: 'D • أعضاء جسم الإنسان',
+        signs: [
+            { g: '𓁶', c: 'D1', t: 'علامة رمزية / مخصص', p: 'tp', m: 'رأس من الجانب (رأس، قمة، أول، رئيس)' },
+            { g: '𓁹', c: 'D4', t: 'ثنائي الصوت / رمزي', p: 'ỉr', m: 'عين (يرى، يفعل، يصنع، عين)' },
+            { g: '𓂋', c: 'D21', t: 'أحادي الصوت (Uniliteral)', p: 'r', m: 'فم (الصوت r؛ وكذلك: فم، قول، كلام)' },
+            { g: '𓂝', c: 'D36', t: 'أحادي الصوت (Uniliteral)', p: 'ꜥ', m: 'ساعد (الصوت الحلقى ꜥ؛ وكذلك: ساعد، ذراع)' },
+            { g: '𓂧', c: 'D46', t: 'أحادي الصوت (Uniliteral)', p: 'd', m: 'كف يد (الصوت d؛ وكذلك: يضع، يعطي)' },
+            { g: '𓂻', c: 'D54', t: 'مخصص (Determinative)', p: 'ỉw / šm', m: 'ساقان تسيران (الحركة، المشي، القدوم، الذهاب)' }
+        ]
+    },
+    {
+        code: 'E',
+        name: 'E • الثدييات',
+        signs: [
+            { g: '𓃭', c: 'E23', t: 'ثنائي الصوت (Biliteral)', p: 'rw', m: 'أسد رابض (القوة، الملكية، الأسد)' },
+            { g: '𓃏', c: 'E17', t: 'ثنائي الصوت / رمزي', p: 'zꜣb', m: 'ابن آوى (أنوبيس / القاضي / الحارس)' },
+            { g: '𓃓', c: 'E34', t: 'ثنائي الصوت (Biliteral)', p: 'wn', m: 'أرنب بري (يكون، يوجد، يفتح)' }
+        ]
+    },
+    {
+        code: 'G',
+        name: 'G • الطيور',
+        signs: [
+            { g: '𓄿', c: 'G1', t: 'أحادي الصوت (Uniliteral)', p: 'ꜣ', m: 'رخمة مصرية (الهمزة / الصوت ꜣ)' },
+            { g: '𓅃', c: 'G5', t: 'علامة رمزية (Ideogram)', p: 'Ḥr', m: 'صقر حورس (حورس، الملك الحي، السماء)' },
+            { g: '𓅓', c: 'G17', t: 'أحادي الصوت / حرف جر', p: 'm', m: 'بومة (الصوت m؛ وحرف الجر "في / من / بـ")' },
+            { g: '𓅙', c: 'G26', t: 'علامة رمزية (Ideogram)', p: 'Ḏḥwty', m: 'أبو منجل (الإله تحوت رب الحكمة والكتابة)' },
+            { g: '𓅱', c: 'G43', t: 'أحادي الصوت / مخصص', p: 'w', m: 'كتكوت السمان (الصوت w؛ ولاحقة الجمع/الواو)' }
+        ]
+    },
+    {
+        code: 'I',
+        name: 'I • الزواحف والبرمائيات',
+        signs: [
+            { g: '𓆑', c: 'I9', t: 'أحادي الصوت / ضمير', p: 'f', m: 'أفعى القرناء (الصوت f؛ وضمير المتصل "ـه / له")' },
+            { g: '𓆓', c: 'I10', t: 'أحادي الصوت (Uniliteral)', p: 'ḏ', m: 'حية الكوبرا (الصوت ḏ؛ والكوبرا الملكية)' },
+            { g: '𓆊', c: 'I3', t: 'علامة رمزية (Ideogram)', p: 'Sbk', m: 'تمساح (الإله سوبك / القوة المائية)' }
+        ]
+    },
+    {
+        code: 'M',
+        name: 'M • النباتات والأشجار',
+        signs: [
+            { g: '𓇋', c: 'M17', t: 'أحادي الصوت (Uniliteral)', p: 'ỉ', m: 'نبات البردي المزهر (الصوت ỉ / ياء)' },
+            { g: '𓆰', c: 'M23', t: 'ثنائي الصوت (Biliteral)', p: 'sw', m: 'نبات السعد / قصب الجنوب (ملك مصر العليا)' },
+            { g: '𓆭', c: 'M26', t: 'ثنائي الصوت (Biliteral)', p: 'šmꜥ', m: 'نبات القصب / مصر العليا (الوجه القبلي)' }
+        ]
+    },
+    {
+        code: 'N',
+        name: 'N • السماء والأرض والمياه',
+        signs: [
+            { g: '𓇯', c: 'N1', t: 'علامة رمزية / مخصص', p: 'pt', m: 'قبة السماء (السماء، العلو)' },
+            { g: '𓇳', c: 'N5', t: 'ثنائي الصوت / رمزي', p: 'Rꜥ / hrw', m: 'قرص الشمس (رع، شمس، يوم، نهار)' },
+            { g: '𓇿', c: 'N16', t: 'ثنائي الصوت / رمزي', p: 'tꜣ', m: 'أرض بحبيبات وحواف (أرض، إقليم، مصر)' },
+            { g: '𓈖', c: 'N35', t: 'أحادي الصوت / حرف جر', p: 'n', m: 'تموج الماء (الصوت n؛ وحرف الجر "لـ / إلى")' },
+            { g: '𓈗', c: 'N35A', t: 'مخصص (Determinative)', p: 'mw / nwy', m: 'ثلاثة تموجات مائية (ماء، نيل، سيولة، فيضان)' }
+        ]
+    },
+    {
+        code: 'O',
+        name: 'O • العمارة وأجزاء المباني',
+        signs: [
+            { g: '𓉐', c: 'O1', t: 'ثنائي الصوت (Biliteral)', p: 'pr', m: 'مخطط منزل أو معبد (بيت، منزل، قصر، معبد، يخرج)' },
+            { g: '𓊖', c: 'O49', t: 'مخصص (Determinative)', p: 'nỉwt', m: 'مدينة متقاطعة الشوارع داخل دائرة (مدينة، قرية، مركز)' }
+        ]
+    },
+    {
+        code: 'P',
+        name: 'P • السفن وأجزاؤها',
+        signs: [
+            { g: '𓊝', c: 'P1', t: 'مخصص (Determinative)', p: 'dpt / ꜥḥꜥw', m: 'مركب نيلي (سفينة، يبحر، ينتقل مائياً)' }
+        ]
+    },
+    {
+        code: 'Q',
+        name: 'Q • الأثاث الجنائزي والمنزلي',
+        signs: [
+            { g: '𓊪', c: 'Q3', t: 'أحادي الصوت (Uniliteral)', p: 'p', m: 'مقعد أو حصيرة قصب (الصوت p)' },
+            { g: '𓊨', c: 'Q1', t: 'ثنائي الصوت (Biliteral)', p: 'st / ws', m: 'عرش أو مقعد ملكي (مقعد، مكان، عرش)' }
+        ]
+    },
+    {
+        code: 'R',
+        name: 'R • أثاث المعابد والرموز المقدسة',
+        signs: [
+            { g: '𓊹', c: 'R8', t: 'علامة رمزية / مخصص', p: 'nṯr', m: 'راية أو رمز مقدس (إله، مقدس، إلهي)' },
+            { g: '𓊵', c: 'R4', t: 'ثلاثي الصوت (Triliteral)', p: 'ḥtp', m: 'مائدة قرابين فوق حصيرة (سلام، رضا، قربان، يهدأ)' }
+        ]
+    },
+    {
+        code: 'S',
+        name: 'S • التيجان والملابس والعصي والشارات',
+        signs: [
+            { g: '𓋭', c: 'S29', t: 'أحادي الصوت (Uniliteral)', p: 's', m: 'قطعة قماش مطوية (الصوت s)' },
+            { g: '𓋹', c: 'S34', t: 'ثلاثي الصوت / رمزي', p: 'ꜥnḫ', m: 'عقد عنخ رمز الحياة (حياة، يحيا، عنخ)' },
+            { g: '𓌂', c: 'S38', t: 'ثنائي الصوت (Biliteral)', p: 'ḥqꜣ', m: 'صولجان الحكا / عصا الرعاة (يحكم، حاكم، أمير)' }
+        ]
+    },
+    {
+        code: 'T',
+        name: 'T • الأسلحة والصيد والجزارة',
+        signs: [
+            { g: '𓏏', c: 'T14', t: 'أحادي الصوت / مؤنث', p: 't', m: 'خبز مستدير (الصوت t؛ وعلامة التأنيث الاسمية)' }
+        ]
+    },
+    {
+        code: 'U',
+        name: 'U • الزراعة والحرف والأدوات اليدوية',
+        signs: [
+            { g: '𓍭', c: 'U36', t: 'ثنائي الصوت (Biliteral)', p: 'ḥm', m: 'مدقة أو أداة حرفية (عبد / خادم / كاهن / حرفة)' }
+        ]
+    },
+    {
+        code: 'V',
+        name: 'V • الحبال والسلال والأكياس والعقد',
+        signs: [
+            { g: '𓎟', c: 'V30', t: 'ثنائي الصوت / صفة', p: 'nb', m: 'سلة ذات مقبض (كل، جميع، سيد، رب)' }
+        ]
+    },
+    {
+        code: 'W',
+        name: 'W • الأواني الحجرية والفخارية',
+        signs: [
+            { g: '𓏠', c: 'W24', t: 'ثنائي الصوت (Biliteral)', p: 'mn', m: 'إناء أو لوحة لعبة سنَت (يثبت، يدوم، يظل)' }
+        ]
+    },
+    {
+        code: 'X',
+        name: 'X • الخبز والكعك',
+        signs: [
+            { g: '𓏐', c: 'X1', t: 'علامة رمزية / مخصص', p: 't / ꜥq', m: 'رغيف خبز (خبز، طعام، قرابين)' }
+        ]
+    },
+    {
+        code: 'Y',
+        name: 'Y • الكتابة والموسيقى والألعاب',
+        signs: [
+            { g: '𓏛', c: 'Y1', t: 'علامة رمزية / مخصص', p: 'mḏꜣt / zš', m: 'لفافة بردي مربوطة (كتاب، يكتب، معرفة، فكرة مجردة)' }
+        ]
+    },
+    {
+        code: 'Z',
+        name: 'Z • الخطوط والأشكال الهندسية والكسور',
+        signs: [
+            { g: '𓏤', c: 'Z1', t: 'علامة رمزية / مفرد', p: 'wꜥ / ỉt', m: 'شرطة رأسية واحدة (مفرد، واحد، أو تأكيد القراءة الرمزية)' },
+            { g: '𓏥', c: 'Z2', t: 'مخصص الجمع (Plural)', p: '—', m: 'ثلاث شرطات أو نقاط (علامة الجمع في المصرية القديمة)' }
+        ]
+    },
+    {
+        code: 'AA',
+        name: 'Aa • العلامات غير المصنفة',
+        signs: [
+            { g: '𓄤', c: 'F35', t: 'ثلاثي الصوت (Triliteral)', p: 'nfr', m: 'قلب وقصبة هوائية (جميل، طيب، كامل، سعيد)' },
+            { g: '𓆣', c: 'L1', t: 'ثلاثي الصوت (Triliteral)', p: 'ḫpr', m: 'جعران الروث (يوجد، يصير، يتحول، خبري)' },
+            { g: '𓌰', c: 'Aa1', t: 'ثنائي الصوت / فعل', p: 'mr', m: 'يحب، يريد، يرغب (محبة، إرادة)' }
+        ]
+    }
+];
+
+const ALL_SIGNS = GARDINER_DATA.flatMap(cat =>
+    cat.signs.map(s => ({
+        ...s,
+        catCode: cat.code,
+        catName: cat.name
+    }))
+);
+
+const SIGN_LOOKUP = new Map();
+ALL_SIGNS.forEach(s => {
+    if (!SIGN_LOOKUP.has(s.g)) {
+        SIGN_LOOKUP.set(s.g, s);
+    }
+});
+
+/**
+ * ============================================================================
+ * 2. القاموس الموسع ومنطق التحليل الصرفي والنحوي
+ * ============================================================================
+ */
+const FULL_STATIC_DICTIONARY = [
+    // أفعال
+    { h: '𓌰𓂋', tr: 'mr', ar: 'يحب / يريد / يرغب', en: 'to love / to wish / to desire', gr: 'فعل (Verb)', cat: 'أفعال' },
+    { h: '𓁹𓂋', tr: 'ỉrỉ', ar: 'يفعل / يصنع / يرى', en: 'to do / to make / to see', gr: 'فعل (Verb)', cat: 'أفعال' },
+    { h: '𓆣𓂋', tr: 'ḫpr', ar: 'يكون / يحدث / يتحول / يوجد', en: 'to come into being / become / happen', gr: 'فعل (Verb)', cat: 'أفعال' },
+    { h: '𓏠𓈖', tr: 'mn', ar: 'يثبت / يدوم / يبقى', en: 'to remain / endure / be firm', gr: 'فعل (Verb)', cat: 'أفعال' },
+    { h: '𓋹𓈖𓐍', tr: 'ꜥnḫ', ar: 'يحيا / يعيش', en: 'to live', gr: 'فعل / اسم (Verb / Noun)', cat: 'أفعال' },
+    { h: '𓊵𓏏𓊪', tr: 'ḥtp', ar: 'يهدأ / يرضى / يَسلم', en: 'to be at peace / rest / be content', gr: 'فعل / اسم (Verb / Noun)', cat: 'أفعال' },
+    { h: '𓉐𓂋', tr: 'prỉ', ar: 'يخرج / يصعد / يظهر', en: 'to go forth / come out / ascend', gr: 'فعل (Verb)', cat: 'أفعال' },
+    { h: '𓌂', tr: 'ḥqꜣ', ar: 'يحكم / يسود', en: 'to rule / govern', gr: 'فعل / اسم (Verb / Noun)', cat: 'أفعال' },
+    { h: '𓏛', tr: 'zš', ar: 'يكتب / ينقش / يخطط', en: 'to write / draw / inscribe', gr: 'فعل / اسم (Verb / Noun)', cat: 'أفعال' },
+    { h: '𓂻', tr: 'šm / ỉw', ar: 'يمشي / يذهب / يأتي', en: 'to walk / go / come', gr: 'فعل حركة (Motion Verb)', cat: 'أفعال' },
+
+    // صفات
+    { h: '𓄤𓆑𓂋', tr: 'nfr', ar: 'جميل / طيب / حسن / سعيد', en: 'good / beautiful / fine / happy', gr: 'صفة (Adjective)', cat: 'صفات' },
+    { h: '𓎟', tr: 'nb', ar: 'كل / جميع / سيد / رب', en: 'every / all / lord / master', gr: 'صفة / اسم (Adjective / Noun)', cat: 'صفات' },
+    { h: '𓉻', tr: 'ꜥꜣ', ar: 'عظيم / كبير / جليل', en: 'great / big / mighty', gr: 'صفة (Adjective)', cat: 'صفات' },
+    { h: '𓁣', tr: 'mꜣꜥ', ar: 'صادق / عادل / حق', en: 'true / just / righteous', gr: 'صفة / اسم (Adjective / Noun)', cat: 'صفات' },
+
+    // الضمائر والأدوات وحروف الجر
+    { h: '𓅓', tr: 'm', ar: 'في / من / بـ / كـ', en: 'in / from / with / as', gr: 'حرف جر (Preposition)', cat: 'الضمائر والأدوات وحروف الجر' },
+    { h: '𓈖', tr: 'n', ar: 'لـ / إلى / من أجل', en: 'to / for / belonging to', gr: 'حرف جر (Preposition)', cat: 'الضمائر والأدوات وحروف الجر' },
+    { h: '𓇋𓅪𓀀', tr: 'ỉw.ỉ / wỉ', ar: 'أنا (ضمير المتكلم المذكر)', en: 'I / me (masculine)', gr: 'ضمير (Pronoun)', cat: 'الضمائر والأدوات وحروف الجر' },
+    { h: '𓍰', tr: '.k', ar: 'ـك / أنت (للمخاطب المذكر)', en: 'your / you (masculine singular)', gr: 'ضمير متصل (Suffix Pronoun)', cat: 'الضمائر والأدوات وحروف الجر' },
+    { h: '𓆑', tr: '.f', ar: 'ـه / له (للغائب المذكر)', en: 'his / him', gr: 'ضمير متصل (Suffix Pronoun)', cat: 'الضمائر والأدوات وحروف الجر' },
+    { h: '𓏥', tr: '.w (Plural)', ar: 'علامة الجمع', en: 'plural marker', gr: 'لاحقة جمع (Plural Marker)', cat: 'الضمائر والأدوات وحروف الجر' },
+
+    // جمل وعبارات
+    { h: '𓇋𓅪𓀀𓌰𓂋𓍰', tr: 'ỉw.ỉ mr.k', ar: 'أنا أحبك', en: 'I love you', gr: 'جملة فعلية (Verbal Sentence)', cat: 'جمل وعبارات' },
+    { h: '𓊵𓏏𓊪 𓊨𓁹', tr: 'ḥtp Wsỉr', ar: 'قربان / سلام لأوزيريس', en: 'Offering / peace to Osiris', gr: 'عبارة تقديمية (Offering Phrase)', cat: 'جمل وعبارات' },
+    { h: '𓅓 𓉐', tr: 'm pr', ar: 'في البيت / في المعبد', en: 'in the house / in the temple', gr: 'شبه جملة ظرفية (Prepositional Phrase)', cat: 'جمل وعبارات' },
+    { h: '𓋹 𓈖 𓐍', tr: 'ꜥnḫ', ar: 'حياة / فليحيا', en: 'life / may he live', gr: 'صيغة دعاء / اسم (Wish / Noun)', cat: 'جمل وعبارات' },
+
+    // الأعمال والمهن
+    { h: '𓏛', tr: 'zš', ar: 'كاتب / ناسخ / عالم', en: 'scribe / writer', gr: 'مهنة / لقب (Profession)', cat: 'الأعمال والمهن' },
+    { h: '𓍭', tr: 'ḥm-nṯr', ar: 'كاهن / خادم الإله', en: 'priest / servant of the god', gr: 'وظيفة دينية (Priesthood Title)', cat: 'الأعمال والمهن' },
+    { h: '𓌂', tr: 'ḥqꜣ', ar: 'حاكم / أمير / ملك', en: 'ruler / prince / sovereign', gr: 'لقب حكم (Ruler Title)', cat: 'الأعمال والمهن' },
+
+    // الألوان
+    { h: '𓇳', tr: 'ḥḏ / šsp', ar: 'أبيض / مضيء / مشرق (الضوء والصفاء)', en: 'white / bright / shining', gr: 'لون / صفة ضوئية', cat: 'الألوان' },
+    { h: '𓆭', tr: 'wꜣḏ', ar: 'أخضر / نضر / مزدهر (البردي والخصب)', en: 'green / fresh / flourishing', gr: 'لون / صفة حيوية', cat: 'الألوان' },
+
+    // الأسرة والطبيعة والرموز
+    { h: '𓁐', tr: 'ḥmt / zt', ar: 'امرأة / زوجة / سيدة', en: 'woman / wife / lady', gr: 'اسم إنسان (Noun)', cat: 'الأسرة والطبيعة والرموز' },
+    { h: '𓀀', tr: 'z / s', ar: 'رجل / شخص / إنسان', en: 'man / person', gr: 'اسم إنسان (Noun)', cat: 'الأسرة والطبيعة والرموز' },
+    { h: '𓀢', tr: 'šrỉ / nḏs', ar: 'طفل / صغير', en: 'child / little one', gr: 'اسم (Noun)', cat: 'الأسرة والطبيعة والرموز' },
+    { h: '𓊹', tr: 'nṯr', ar: 'إله / معبود', en: 'god / deity', gr: 'اسم إلهي (Deity Noun)', cat: 'الأسرة والطبيعة والرموز' },
+    { h: '𓇯', tr: 'pt', ar: 'السماء', en: 'sky / heaven', gr: 'اسم طبيعة (Nature Noun)', cat: 'الأسرة والطبيعة والرموز' },
+    { h: '𓇳', tr: 'Rꜥ / hrw', ar: 'الشمس / اليوم / رع', en: 'sun / day / Ra', gr: 'اسم طبيعة / معبود', cat: 'الأسرة والطبيعة والرموز' },
+    { h: '𓇿', tr: 'tꜣ', ar: 'الأرض / مصر', en: 'land / earth / Egypt', gr: 'اسم جغرافي (Land Noun)', cat: 'الأسرة والطبيعة والرموز' },
+    { h: '𓈗', tr: 'mw', ar: 'الماء / النيل', en: 'water / Nile waters', gr: 'اسم طبيعة (Water Noun)', cat: 'الأسرة والطبيعة والرموز' },
+    { h: '𓉐', tr: 'pr', ar: 'بيت / منزل / قصر / معبد', en: 'house / palace / temple', gr: 'اسم عمارة (Architecture Noun)', cat: 'الأسرة والطبيعة والرموز' },
+    { h: '𓊖', tr: 'nỉwt', ar: 'مدينة / قرية', en: 'city / town', gr: 'اسم مكان (Place Noun)', cat: 'الأسرة والطبيعة والرموز' },
+    { h: '𓊝', tr: 'dpt', ar: 'مركب / سفينة نيلية', en: 'boat / ship', gr: 'اسم (Noun)', cat: 'الأسرة والطبيعة والرموز' },
+    { h: '𓊨', tr: 'st / ws', ar: 'عرش / مقعد / مكان', en: 'throne / seat / place', gr: 'اسم (Noun)', cat: 'الأسرة والطبيعة والرموز' },
+    { h: '𓏐', tr: 't', ar: 'خبز / طعام / قربان', en: 'bread / offering loaf', gr: 'اسم (Noun)', cat: 'الأسرة والطبيعة والرموز' },
+    { h: '𓏤', tr: 'wꜥ', ar: 'واحد / مفرد', en: 'one / singular', gr: 'عدد / مخصص مفرد', cat: 'الأسرة والطبيعة والرموز' },
+    { h: '𓅃', tr: 'Ḥr', ar: 'حورس', en: 'Horus', gr: 'اسم معبود (Deity)', cat: 'الأسرة والطبيعة والرموز' },
+    { h: '𓅙', tr: 'Ḏḥwty', ar: 'تحوت', en: 'Thoth', gr: 'اسم معبود (Deity)', cat: 'الأسرة والطبيعة والرموز' },
+    { h: '𓊨𓁹', tr: 'Wsỉr', ar: 'أوزيريس', en: 'Osiris', gr: 'اسم معبود (Deity)', cat: 'الأسرة والطبيعة والرموز' },
+    { h: '𓊨𓏏𓆇', tr: 'ꜣst', ar: 'إيزيس', en: 'Isis', gr: 'اسم معبود (Deity)', cat: 'الأسرة والطبيعة والرموز' },
+    { h: '𓃏', tr: 'Ỉnpw / zꜣb', ar: 'أنوبيس / ابن آوى', en: 'Anubis / jackal', gr: 'اسم معبود / حيوان', cat: 'الأسرة والطبيعة والرموز' },
+    { h: '𓆊', tr: 'Sbk', ar: 'سوبك / تمساح', en: 'Sobek / crocodile', gr: 'اسم معبود / حيوان', cat: 'الأسرة والطبيعة والرموز' }
+];
+
+let customEntries = JSON.parse(localStorage.getItem('medu_netjer_custom_lexicon') || '[]');
+
+function getFullDictionary() {
+    return [
+        ...customEntries.map(e => ({ ...e, cat: e.cat || 'مفرداتي الخاصة' })),
+        ...FULL_STATIC_DICTIONARY
+    ];
+}
+
+function normalizeToken(str) {
+    return Array.from(str || '').filter(ch => !/\s/.test(ch)).join('');
+}
+
+function matchWordInDictionary(tokenStr) {
+    const dict = getFullDictionary();
+    const cleanToken = normalizeToken(tokenStr);
+    if (!cleanToken) return null;
+
+    const exact = dict.find(e => normalizeToken(e.h) === cleanToken);
+    if (exact) return exact;
+
+    const partial = dict.find(e => {
+        const eh = normalizeToken(e.h);
+        return eh.length >= 2 && (cleanToken.includes(eh) || eh.includes(cleanToken));
+    });
+    return partial || null;
+}
+
+/**
+ * ============================================================================
+ * 3. سجل ملوك مصر بالترتيب الزمني الكامل والمصحح (من الأسرة 0 حتى الأسرة 31)
+ * ============================================================================
+ */const KINGS_ERAS = [
+    {
+        id: 'predynastic-0',
+        name: 'ما قبل العصر العتيق (الأسرة صفر)',
+        period: 'نحو 3300 – 3100 ق.م',
+        summary: 'الحقبة الحاسمة التي سبقت توحيد مصر؛ حكم فيها زعماء وملوك محليون (نحو 15 ملكاً) مهّدوا لتوحيد القطرين على يد نعرمر (ميني).',
+        dynasties: [
+            {
+                code: 'الأسرة صفر (0)',
+                period: 'نحو 3300 – 3100 ق.م',
+                note: 'حكم فيها نحو 15 ملكاً محلياً قبل التوحيد الكامل، وكان آخرهم نعرمر (ميني) مؤسس الأسرة الأولى.',
+                kings: [
+                    { h: '𓆙', tr: 'Srq Ỉ', ar: 'العقرب الأول', en: 'Scorpion I', bio: 'من أوائل حكام ما قبل الأسرات في صعيد مصر (أبيدوس - مقبرة U-j) التي عُثر فيها على أقدم بطاقات الكتابة الهيروغليفية المبكرة.' },
+                    { h: '𓁹𓅃', tr: 'Ỉry-Ḥr', ar: 'إري حور', en: 'Iry-Hor', bio: 'من ملوك الأسرة صفر المدفونين في أم القعاب بأبيدوس؛ ورد اسمه مرتبطاً بحورس على الأواني الفخارية.' },
+                    { h: '𓂓', tr: 'Kꜣ', ar: 'كا (سخن)', en: 'Ka (Sekhen)', bio: 'سلف مباشر لنعرمر؛ عُثر على اسمه داخل السرخ الملكي في أبيدوس وشمال مصر.' },
+                    { h: '𓆙𓏤', tr: 'Srq ỈỈ', ar: 'العقرب الثاني', en: 'Scorpion II', bio: 'اشتهر بمقمعته الاحتفالية في هيراكونبوليس (الكوم الأحمر) التي تصوّره بالتاج الأبيض يشرف على أعمال الري والزراعة.' },
+                    { h: '𓌹𓂋', tr: 'Nꜥr-mr (Mnỉ)', ar: 'نعرمر (ميني)', en: 'Narmer (Menes)', bio: 'آخر ملوك الأسرة صفر ومؤسس الأسرة الأولى بالتواتر؛ على يده تم توحيد الشمال والجنوب وتأسيس الدولة المصرية الموحدة.' }
+                ]
+            }
+        ]
+    },
+    {
+        id: 'early-dynastic',
+        name: 'العصر العتيق',
+        period: 'نحو 3100 – 2686 ق.م',
+        summary: 'تأسيس أول أسرة ملكية موحدة في منف، وترسيخ الإدارة والكتابة الهيروغليفية الملكية خلال الأسرتين الأولى والثانية.',
+        dynasties: [
+            {
+                code: 'الأسرة الأولى',
+                period: 'نحو 3100 – 2890 ق.م',
+                note: 'تأسيس الدولة الموحدة ومقابر أبيدوس وسقارة المبكرة.',
+                kings: [
+                    { h: '𓌹𓂋', tr: 'Nꜥr-mr / Mnỉ', ar: 'نعرمر (ميني / حور عحا)', en: 'Narmer (Menes)', bio: 'موحّد الشمال والجنوب وصاحب صلاية نعرمر الشهيرة ومؤسس الأسرة الأولى.' },
+                    { h: '𓅃𓂝𓎛𓄿', tr: 'Ḥr-ꜥḥꜣ', ar: 'حور عحا', en: 'Hor-Aha', bio: 'الوريث المباشر لنعرمر في الأسرة الأولى؛ رسّخ أركان الإدارة في منف وأبيدوس.' },
+                    { h: '𓆓𓂋', tr: 'Ḏr', ar: 'جر', en: 'Djer', bio: 'حكم لفترة طويلة وترك مقبرة ملكية كبرى في أم القعاب بأبيدوس، وعُثر فيها على أساور ذهبية نادرة.' },
+                    { h: '𓆓𓏏', tr: 'Ḏt / Wꜣḏ', ar: 'جت (واج)', en: 'Djet (Wadji)', bio: 'صاحب لوحة حورس الثعبان الشهيرة التي تُعد من روائع النحت في العصر العتيق.' },
+                    { h: '𓂧𓈖', tr: 'Dn', ar: 'دن', en: 'Den', bio: 'من أبرز ملوك الأسرة الأولى؛ أول من جمع لقبي ملك مصر العليا والسفلى واهتم بالطقوس والإحصاء.' },
+                    { h: '𓂝𓆓𓇋𓃀', tr: 'ꜥḏ-ỉb', ar: 'عج إب', en: 'Anedjib', bio: 'تولى الحكم بعد دن وواصل التقاليد الملكية في أبيدوس وسقارة.' },
+                    { h: '𓋭𓅓𓂋𓐍𓏏', tr: 'Smr-ḫt', ar: 'سمر خت', en: 'Semerkhet', bio: 'سابع ملوك الأسرة الأولى؛ ورد اسمه في حجر باليرمو ومقابر أبيدوس.' },
+                    { h: '𓈎𓂝', tr: 'Qꜣ-ꜥ', ar: 'قاع', en: 'Qa\'a', bio: 'آخر ملوك الأسرة الأولى؛ حكم لفترة مستقرة وترك مقبرة كبيرة في أبيدوس.' }
+                ]
+            },
+            {
+                code: 'الأسرة الثانية',
+                period: 'نحو 2890 – 2686 ق.م',
+                note: '8 ملوك رئيسيين شهدوا تحولات دينية وإدارية ومنافسات بين حورس وست انتهت بلم الشمل.',
+                kings: [
+                    { h: '𓊵𓏏𓊪𓋭𓐍𓅓𓅱𓇌', tr: 'Ḥtp-sḫmwy', ar: 'حتب سخم وي', en: 'Hotepsekhemwy', bio: 'مؤسس الأسرة الثانية؛ يعني اسمه «القوتان (حورس وست) راضيتان».' },
+                    { h: '𓇳𓎟', tr: 'Rꜥ-nb', ar: 'رع نب (نب رع)', en: 'Raneb (Nebre)', bio: 'أول ملك يدمج اسم الإله الشمس «رع» في اسمه الملكي.' },
+                    { h: '𓊹𓈖𓏏𓂋', tr: 'Ny-nṯr', ar: 'ني نتر', en: 'Nynetjer', bio: 'حكم لعقود طويلة وشهد عهده إحصاءات منتظمة للثروة والماشية.' },
+                    { h: '𓃹𓈖𓎼', tr: 'Wng', ar: 'ونج', en: 'Weneg', bio: 'من ملوك منتصف الأسرة الثانية؛ ورد اسمه في الأواني الحجرية بسقارة.' },
+                    { h: '𓋭𓈖𓂧', tr: 'Snd', ar: 'سند (سندي)', en: 'Senedj', bio: 'من ملوك الأسرة الثانية الذين استمرت عبادتهم الجنائزية في منف حتى الدولة القديمة.' },
+                    { h: '𓉐𓄂𓋭𓈖', tr: 'Pr-ỉb-sn', ar: 'بر إيب سن', en: 'Peribsen', bio: 'استبدل رمز حورس فوق سرخه برمز الإله ست في تحول ديني وسياسي لافت.' },
+                    { h: '𓋭𓐍𓅓𓄂', tr: 'Sḫm-ỉb', ar: 'سخم إيب', en: 'Sekhemib', bio: 'ارتبط اسمه بمرحلة الانقسام قبل توحيد الصف تحت راية خع سخم وي.' },
+                    { h: '𓈍𓋭𓐍𓅓𓅱𓇌', tr: 'Ḫꜥ-sḫmwy', ar: 'خع سخم وي', en: 'Khasekhemwy', bio: 'كان اسمه «خع سخم» ثم غيّره بعد إعادة توحيد البلاد إلى «خع سخم وي» جامعاً بين حورس وست معاً.' }
+                ]
+            }
+        ]
+    },
+    {id: 'old-kingdom',
+        name: 'الدولة القديمة',
+        period: 'نحو 2686 – 2181 ق.م',
+        summary: 'عصر بناة الأهرامات، وقوة السلطة المركزية في منف، وظهور نصوص الأهرام.',
+        dynasties: [
+            {
+                code: 'الأسرة الثالثة',
+                period: 'نحو 2686 – 2613 ق.م',
+                note: 'بداية العمارة الحجرية الضخمة والهرم المدرج في سقارة.',
+                kings: [
+                    { h: '𓎷𓈖𓐍𓏏', tr: 'Sꜣ-nḫt', ar: 'سا نخت', en: 'Sanakht', bio: 'من أوائل ملوك الأسرة الثالثة وأرتبط اسمه بنقوش وادي المغارة في سيناء.' },
+                    { h: '𓊹𓂋𓇋𓆓𓋭𓂋', tr: 'Nṯrỉ-ẖt (Ḏsr)', ar: 'زوسر (نثر خت)', en: 'Djoser (Netjerikhet)', bio: 'صاحب الهرم المدرج بسقارة الذي شيده المهندس العبقري إمحوتب كأول بناء حجري ضخم في التاريخ.' },
+                    { h: '𓋭𓐍𓅓𓐍𓏏', tr: 'Sḫm-ḫt', ar: 'سخم خت', en: 'Sekhemkhet', bio: 'بدأ تشييد هرم مدرج ثانٍ في سقارة وعُثر في مقبرته على تابوت من المرمر.' },
+                    { h: '𓈍𓃀𓄿', tr: 'Ḫꜥ-bꜣ', ar: 'خع با', en: 'Khaba', bio: 'يُربط بهرم زاوية العريان غير المكتمل.' },
+                    { h: '𓎛𓅱𓈖𓇌', tr: 'Ḥwnỉ', ar: 'حوني', en: 'Huni', bio: 'آخر ملوك الأسرة الثالثة؛ يُنسب إليه هرم ميدوم في مرحلته الأولى والأهرامات الصغيرة بالأقاليم.' }
+                ]
+            },
+            {
+                code: 'الأسرة الرابعة',
+                period: 'نحو 2613 – 2494 ق.م',
+                note: 'العصر الذهبي للأهرامات الكبرى في دهشور وأبو رواش والجيزة.',
+                kings: [
+                    { h: '𓋭𓄤𓆑𓂋𓅱', tr: 'Snfrw', ar: 'سنفرو', en: 'Sneferu', bio: 'مؤسس الأسرة الرابعة؛ بنى الهرم المنحني والهرم الأحمر في دهشور وأتم هرم ميدوم، واشتهر بالعدل والرحلات التجارية.' },
+                    { h: '𓐍𓅱𓆑𓅱', tr: 'Ḫwfw', ar: 'خوفو', en: 'Khufu (Cheops)', bio: 'باني الهرم الأكبر بالجيزة؛ أعظم بناء حجري في العالم القديم.' },
+                    { h: '𓊽𓆑𓇳', tr: 'Ḏd.f-Rꜥ', ar: 'جدف رع', en: 'Djedefre', bio: 'شيد هرمه في أبو رواش وأول من حمل لقب «ابن رع» بصفة رسمية.' },
+                    { h: '𓈍𓆑𓇳', tr: 'Ḫꜥ.f-Rꜥ', ar: 'خفرع', en: 'Khafre (Chephren)', bio: 'شيد الهرم الثاني بالجيزة ويرتبط اسمه بتمثال أبي الهول العظيم.' },
+                    { h: '𓃀𓄿𓂓', tr: 'Bꜣ-kꜣ / Bꜣwf-Rꜥ', ar: 'با كا / باوف رع', en: 'Baka / Baufre', bio: 'حكم لفترة وجيزة جداً في الأسرة الرابعة.' },
+                    { h: '𓏠𓈖𓂓𓅱𓇳', tr: 'Mn-kꜣw-Rꜥ', ar: 'منكاورع', en: 'Menkaure (Mykerinos)', bio: 'باني الهرم الثالث بالجيزة وصاحب التماثيل الثلاثية الشهيرة.' },
+                    { h: '𓈙𓊪𓋭𓋭𓂓𓆑', tr: 'Špss-kꜣ.f', ar: 'شبسسكاف', en: 'Shepseskaf', bio: 'اختار بناء مصطبة فرعون الضخمة في جنوب سقارة بدلاً من الهرم.' },
+                    { h: '𓊽𓆑𓊪𓏏𓍭', tr: 'Ḏd.f-Ptḥ', ar: 'جدف بتاح', en: 'Djedefptah', bio: 'آخر حكام الأسرة الرابعة في بعض القوائم التاريخية.' }
+                ]
+            },
+            {
+                code: 'الأسرة الخامسة',
+                period: 'نحو 2494 – 2345 ق.م',
+                note: 'معابد الشمس في أبو غراب وأبو صير وظهور نصوص الأهرام.',
+                kings: [
+                    { h: '𓃬𓂓𓆑', tr: 'Wsr-kꜣ.f', ar: 'أوسركاف', en: 'Userkaf', bio: 'مؤسس الأسرة الخامسة؛ بنى أول معبد للشمس في أبو صير.' },
+                    { h: '𓇓𓅃𓇳', tr: 'Sꜣḥw-Rꜥ', ar: 'ساحورع', en: 'Sahure', bio: 'أرسل أسطولاً بحرياً إلى بلاد بونت وفينيقيا وشيد مجموعته الهرمية في أبو صير.' },
+                    { h: '𓄤𓁹𓂓𓇳', tr: 'Nfr-ỉr-kꜣ-Rꜥ', ar: 'نفر إير كارع (كاكاي)', en: 'Neferirkare Kakai', bio: 'ارتبط اسمه ببرديات أبو صير الإدارية والدينية الشهيرة.' },
+                    { h: '𓈙𓊪𓋭𓋭𓂓𓇳', tr: 'Špss-kꜣ-Rꜥ', ar: 'شبسسكارع', en: 'Shepseskare', bio: 'حكم لفترة قصيرة في الأسرة الخامسة.' },
+                    { h: '𓄤𓆑𓇳', tr: 'Nfr.f-Rꜥ', ar: 'نفر إف رع', en: 'Neferefre', bio: 'بنى هرمه غير المكتمل في أبو صير وعُثر فيه على تماثيل ملكية بديعة.' },
+                    { h: '𓈖𓇌𓃬𓇳', tr: 'Ny-wsr-Rꜥ', ar: 'ني أوسر رع', en: 'Niuserre Ini', bio: 'شيد أكبر معبد شمسي محفوظ في أبو غراب وهرماً في أبو صير.' },
+                    { h: '𓏠𓈖𓂓𓅱𓅃', tr: 'Mn-kꜣw-Ḥr', ar: 'منكاو حور', en: 'Menkauhor', bio: 'آخر ملك يبني معبداً للشمس في الأسرة الخامسة.' },
+                    { h: '𓊽𓂓𓇳', tr: 'Ḏd-kꜣ-Rꜥ (Ỉzzỉ)', ar: 'جد كارع (إيزيسي)', en: 'Djedkare Isesi', bio: 'أجرى إصلاحات إدارية وعاصر وزيره الحكيم بتاح حتب.' },
+                    { h: '𓃹𓈖𓋭', tr: 'Wnỉs', ar: 'أوناس (ونيس)', en: 'Unas', bio: 'آخر ملوك الأسرة الخامسة وأول من نقش «نصوص الأهرام» على جدران حجرات الدفن في هرمه بسقارة.' }
+                ]
+            },
+            {
+                code: 'الأسرة السادسة',
+                period: 'نحو 2345 – 2181 ق.م',
+                note: 'توسع نصوص الأهرام وحملات الجنوب وتزايد نفوذ حكام الأقاليم.',
+                kings: [
+                    { h: '𓏏𓏏𓇌', tr: 'Ttỉ', ar: 'تيتي', en: 'Teti', bio: 'مؤسس الأسرة السادسة؛ أقام هرمه في سقارة وواصل تقليد نصوص الأهرام.' },
+                    { h: '𓃬𓂓𓇳', tr: 'Wsr-kꜣ-Rꜥ', ar: 'أوسركارع', en: 'Userkare', bio: 'حكم لفترة انتقالية قصيرة بين تيتي وبيبي الأول.' },
+                    { h: '𓊪𓊪𓇌', tr: 'Ppy Ỉ (Mry-Rꜥ)', ar: 'بيبي الأول (مري رع)', en: 'Pepi I', bio: 'حكم طويلاً وأرسل حملات عسكرية وتجارية إلى النوبة وسيناء بقيادة القائد وني.' },
+                    { h: '𓌰𓈖𓇳', tr: 'Mr-n-Rꜥ Ỉ', ar: 'مرن رع الأول (نم تي إم ساف الأول)', en: 'Merenre I', bio: 'اهتم بتأمين الحدود الجنوبية وحفر قنوات الملاحة عند الشلال الأول.' },
+                    { h: '𓊪𓊪𓇌𓏤𓏤', tr: 'Ppy ỈỈ (Nfr-kꜣ-Rꜥ)', ar: 'بيبي الثاني (نفر كارع)', en: 'Pepi II', bio: 'أطول الملوك حكماً في التاريخ المصري؛ ضعفت السلطة المركزية في أواخر عهده.' },
+                    { h: '𓌰𓈖𓇳𓏤𓏤', tr: 'Mr-n-Rꜥ ỈỈ', ar: 'مرن رع الثاني (نم تي إم ساف الثاني)', en: 'Merenre II', bio: 'حكم لفترة وجيزة جداً في نهاية الأسرة السادسة.' },
+                    { h: '𓈖𓇌𓏏𓇋𓈎𓂋𓏏', tr: 'Nt-ỉqrt / Nt-ỉqrt-Sꜣ-Ptḥ', ar: 'نيت إقرت / نيتوكريس (نيت إقرت سبتاح)', en: 'Nitocris / Neitiqerty Siptah', bio: 'آخر حكام الأسرة السادسة في قوائم الملوك القديمة.' }
+                ]
+            }
+        ]
+    },
+    {
+        id: 'first-intermediate',
+        name: 'عصر الانتقال الأول',
+        period: 'نحو 2181 – 2055 ق.م',
+        summary: 'انقسام البلاد وتنافس بيت إهناسيا (الأسرتان 9 و10) مع أمراء طيبة (بدايات الأسرة 11).',
+        dynasties: [
+            {
+            
+                code: 'الأسرتان السابعة والثامنة',
+                period: 'نحو 2181 – 2160 ق.م',
+                note: 'ملوك منف المعروفون أو المنسوبون إليها مع بقاء ترتيبها الدقيق وانتماؤها المؤكد محل نقاش علمي.',
+                kings: [
+                    { h: '𓄤𓂓𓇳', tr: 'Nfr-kꜣ-Rꜥ Ỉ', ar: 'نفر كارع الأول', en: 'Neferkare I', bio: 'من أوائل الملوك المنسوبين للأسرة السابعة والثامنة في منف.' },
+                    { h: '𓎟𓇌', tr: 'Nby', ar: 'نيبي', en: 'Neferkare Neby', bio: 'أحد ملوك منف في مطلع عصر الانتقال الأول.' },
+                    { h: '𓊽𓂓𓇳', tr: 'Ḏd-kꜣ-Rꜥ Šmꜣy', ar: 'جد كارع شماي', en: 'Djedkare Shemai', bio: 'ورد اسمه في قائمة أبيدوس ضمن ملوك منف في عصر الانتقال الأول.' },
+                    { h: '𓄤𓂓𓇳𓐍𓈖𓂧𓅱', tr: 'Nfr-kꜣ-Rꜥ Ḫndw', ar: 'نفر كارع خندو', en: 'Neferkare Khendu', bio: 'من ملوك منف المنسوبين للأسرة الثامنة.' },
+                    { h: '𓌰𓈖𓅃', tr: 'Mr-n-Ḥr', ar: 'مرن حور', en: 'Merenhor', bio: 'أحد ملوك منف في قائمة أبيدوس.' },
+                    { h: '𓋭𓄤𓂓', tr: 'Snfr-kꜣ', ar: 'سنفر كا', en: 'Neferkamin / Sneferka', bio: 'من ملوك منف في عصر الانتقال الأول.' },
+                    { h: '𓈖𓇌𓂓𓇳', tr: 'Ny-kꜣ-Rꜥ', ar: 'ني كارع', en: 'Nikare', bio: 'من ملوك منف المنسوبين للأسرة الثامنة.' },
+                    { h: '𓄤𓂓𓇳', tr: 'Nfr-kꜣ-Rꜥ Trrw', ar: 'نفر كارع تيريرو', en: 'Neferkare Tereru', bio: 'من ملوك منف في قائمة أبيدوس.' },
+                    { h: '𓄤𓂓𓅃', tr: 'Nfr-kꜣ-Ḥr', ar: 'نفر كاحور', en: 'Neferkahor', bio: 'أصدر مراسيم فقط (قوص) المحفوظة كأدلة إدارية من تلك الحقبة.' }
+                ]
+            },
+            {
+                code: 'الأسرة التاسعة (البيت الإهناسي الأول)',
+                period: 'نحو 2160 – 2130 ق.م',
+                note: 'تأسيس مملكة إهناسيا المدينة في مصر الوسطى.',
+                kings: [
+                    { h: '𓌰𓄂𓇳', tr: 'Mry-ỉb-Rꜥ (Ḫty Ỉ)', ar: 'مري إيب رع (خيتي الأول)', en: 'Meryibre Khety I', bio: 'مؤسس البيت الإهناسي الأول والأسرة التاسعة.' },
+                    { h: '𓄤𓂓𓇳', tr: 'Nfr-kꜣ-Rꜥ ỈỈỈ', ar: 'نفر كارع الثالث', en: 'Neferkare III', bio: 'ثاني ملوك الأسرة التاسعة في إهناسيا.' },
+                    { h: '𓐍𓏏𓇌', tr: 'Ḫty ỈỈ', ar: 'خيتي الثاني', en: 'Khety II', bio: 'من ملوك البيت الإهناسي الأول.' },
+                    { h: '𓋭𓈖𓈖', tr: 'Snn / Stwt', ar: 'سيتوت (سينن)', en: 'Senen / Setut', bio: 'رابع ملوك الأسرة التاسعة وفق قوائم الملوك.' },
+                    { h: '𓎟𓂓𓅱𓇳', tr: 'Nb-kꜣw-Rꜥ (Ḫty ỈỈỈ)', ar: 'خيتي الثالث (نب كاو رع)', en: 'Khety III (Nebkaure)', bio: 'من حكام الأسرة التاسعة وورد اسمه في قصة الفلاح الفصيح.' }
+                ]
+            },
+            {
+                code: 'الأسرة العاشرة (البيت الإهناسي الثاني)',
+                period: 'نحو 2130 – 2040 ق.م',
+                note: 'الصراع المباشر مع أمراء طيبة قبل سقوط إهناسيا.',
+                kings: [
+                    { h: '𓌰𓉗', tr: 'Mry-Ḥwt-Ḥr', ar: 'مري حتحور', en: 'Meryhathor', bio: 'مؤسس الأسرة العاشرة في إهناسيا.' },
+                    { h: '𓄤𓂓𓇳', tr: 'Nfr-kꜣ-Rꜥ VỈỈỈ', ar: 'نفر كارع الثامن', en: 'Neferkare VIII', bio: 'ثاني ملوك الأسرة العاشرة.' },
+                    { h: '𓍞𓂓𓇳', tr: 'Wꜣḥ-kꜣ-Rꜥ (Ḫty ỈV)', ar: 'واح كارع (خيتي الرابع / أو الثالث)', en: 'Wahkare Khety IV', bio: 'نُسبت إليه تعاليم الملك مري كارع الشهيرة في الأدب المصري القديم.' },
+                    { h: '𓌰𓂓𓇳', tr: 'Mry-kꜣ-Rꜥ', ar: 'مري كارع', en: 'Merykare', bio: 'من أشهر حكام إهناسيا؛ وجهت إليه نصائح الحكم والسياسة في الأدب الكلاسيكي.' },
+                    { h: '𓀀', tr: 'Unknown Successor', ar: 'ملك مجهول الاسم (خليفة عابر)', en: 'Unknown Ephemeral King', bio: 'حكم لبضعة أشهر فقط بعد مري كارع قبل سقوط إهناسيا أمام طيبة.' }
+                ]
+            }
+        ]
+    },
+    {
+        id: 'middle-kingdom',
+        name: 'الدولة الوسطى',
+        period: 'نحو 2055 – 1650 ق.م',
+        summary: 'إعادة توحيد مصر على يد البيت الطيبي، والعصر الذهبي للأدب والفنون والعمارة والري في الأسرتين 11 و12.',
+        dynasties: [
+            {
+                code: 'الأسرة الحادية عشرة (البيت الطيبي)',
+                period: 'نحو 2125 – 1985 ق.م',
+                note: 'من أمراء محليين في طيبة إلى إعادة توحيد مصر كلها على يد منتوحتب الثاني.',
+                kings: [
+                    { h: '𓇋𓈖𓏏𓆑𓉻', tr: 'Ỉntf ꜥꜣ', ar: 'إنتف الأكبر', en: 'Intef the Elder', bio: 'مؤسس البيت الطيبي؛ حكم كأمير محلي ولم يتخذ ألقاباً ملكية كاملة.' },
+                    { h: '𓏠𓈖𓏏𓅱𓊵𓏏𓊪', tr: 'Mnṯw-ḥtp Ỉ', ar: 'منتوحتب الأول', en: 'Mentuhotep I', bio: 'أول حكام الأسرة الحادية عشرة الذين حملوا ألقاباً ملكية في طيبة.' },
+                    { h: '𓇋𓈖𓏏𓆑', tr: 'Ỉntf Ỉ (Sḥr-tꜣwy)', ar: 'إنتف الأول', en: 'Intef I', bio: 'اتخذ اسم حورس «سحر تاوي» (مهدئ القطرين) وبدأ توسيع نفوذ طيبة.' },
+                    { h: '𓍞𓋹', tr: 'Ỉntf ỈỈ (Wꜣḥ-ꜥnḫ)', ar: 'إنتف الثاني', en: 'Intef II', bio: 'حكم نحو خمسين عاماً ووسع حدود طيبة شمالاً حتى أبيدوس.' },{ h: '𓇋𓈖𓏏𓆑𓏤𓏤𓏤', tr: 'Ỉntf ỈỈỈ', ar: 'إنتف الثالث', en: 'Intef III', bio: 'مهد الطريق لابنه منتوحتب الثاني لإتمام الوحدة.' },
+                    { h: '𓎟𓊵𓏏𓊪𓇳', tr: 'Mnṯw-ḥtp ỈỈ (Nb-ḥpt-Rꜥ)', ar: 'منتوحتب الثاني (نب حبت رع)', en: 'Mentuhotep II', bio: 'موحّد مصر ومؤسس الدولة الوسطى، وباني معبد الدير البحري الجنائزي الفريد.' },
+                    { h: '𓋭𓋹𓂓𓇳', tr: 'Mnṯw-ḥtp ỈỈỈ (Sꜥnḫ-kꜣ-Rꜥ)', ar: 'منتوحتب الثالث (سعنخ كارع)', en: 'Mentuhotep III', bio: 'أرسل بعثات تجارية إلى بلاد بونت وواصل مشاريع البناء في الصعيد.' },
+                    { h: '𓎟𓇿𓇿𓇳', tr: 'Mnṯw-ḥtp ỈV (Nb-tꜣwy-Rꜥ)', ar: 'منتوحتب الرابع (نب تاوي رع)', en: 'Mentuhotep IV', bio: 'آخر ملوك الأسرة الحادية عشرة؛ أرسل وزيره أمنمحات إلى وادي الحمامات.' }
+                ]
+            },
+            {
+                code: 'الأسرة الثانية عشرة (العصر الذهبي للدولة الوسطى)',
+                period: 'نحو 1985 – 1773 ق.م',
+                note: 'ذروة القوة والاستقرار والأدب الكلاسيكي وتنمية الفيوم والنوبة.',
+                kings: [
+                    { h: '𓋭𓊵𓏏𓊪𓄂𓇳', tr: 'Ỉmn-m-ḥꜣt Ỉ', ar: 'أمنمحات الأول', en: 'Amenemhat I', bio: 'مؤسس الأسرة الثانية عشرة؛ نقل العاصمة إلى إثتاوي ونظم الإدارة.' },
+                    { h: '𓆣𓂓𓇳', tr: 'S-n-wsrt Ỉ', ar: 'سنوسرت الأول', en: 'Senusret I', bio: 'بنى المقصورة البيضاء بالكرنك ووسع الحدود في النوبة، وعاصر قصة سنوحي الشهيرة.' },
+                    { h: '𓋞𓂓𓅱𓇳', tr: 'Ỉmn-m-ḥꜣt ỈỈ', ar: 'أمنمحات الثاني', en: 'Amenemhat II', bio: 'عزز التجارة الخارجية مع بلاد الشام والنوبة.' },
+                    { h: '𓈍𓆣𓇳', tr: 'S-n-wsrt ỈỈ', ar: 'سنوسرت الثاني', en: 'Senusret II', bio: 'بدأ مشاريع استصلاح الأراضي في الفيوم وبنى هرمه في اللاهون.' },
+                    { h: '𓈍𓂓𓅱𓇳', tr: 'S-n-wsrt ỈỈỈ', ar: 'سنوسرت الثالث', en: 'Senusret III', bio: 'أعظم ملوك الدولة الوسطى عسكرياً وإدارياً؛ حصن النوبة وقضى على إقطاعية حكام الأقاليم.' },
+                    { h: '𓈖𓇌𓁣𓇳', tr: 'Ỉmn-m-ḥꜣt ỈỈỈ', ar: 'أمنمحات الثالث', en: 'Amenemhat III', bio: 'أنجز سد اللاهون ومشاريع الفيوم الكبرى وبنى هرم هوارة ومعبد اللابيرنت.' },
+                    { h: '𓁣𓊸𓇳', tr: 'Ỉmn-m-ḥꜣt ỈV', ar: 'أمنمحات الرابع', en: 'Amenemhat IV', bio: 'حكم لفترة قصيرة في نهاية العصر الذهبي للأسرة الثانية عشرة.' },
+                    { h: '𓆊𓄤𓆑𓂋𓅱', tr: 'Sbk-nfrw', ar: 'سبك نفرو', en: 'Sobekneferu', bio: 'آخر حكام الأسرة الثانية عشرة وأول ملكة تحكم مصر بألقاب فرعونية كاملة.' }
+                ]
+            }
+        ]
+    },
+    {
+        id: 'second-intermediate',
+        name: 'عصر الانتقال الثاني',
+        period: 'نحو 1773 – 1550 ق.م',
+        summary: 'يضم الأسرات من 13 إلى 17؛ حيث حكم الهكسوس في الدلتا وقاومهم أمراء التحرير في طيبة حتى طردهم أحمس.',
+        dynasties: [
+            {
+                code: 'الأسرة الثالثة عشرة',
+                period: 'نحو 1773 – 1650 ق.م',
+                note: 'استمرار التقاليد الإدارية للدولة الوسطى مع تتابع سريع للحكام.',
+                kings: [
+                    { h: '𓆊𓊵𓏏𓊪', tr: 'Sbk-ḥtp Ỉ', ar: 'سوبك حتب الأول', en: 'Sobekhotep I', bio: 'من أوائل ملوك الأسرة الثالثة عشرة.' },
+                    { h: '𓐍𓈖𓆓𓂋', tr: 'Ḫnḏr', ar: 'خنجر', en: 'Khendjer', bio: 'شيد هرماً كاملاً في جنوب سقارة.' },
+                    { h: '𓆊𓊵𓏏𓊪𓏤𓏤𓏤', tr: 'Sbk-ḥtp ỈỈỈ', ar: 'سوبك حتب الثالث', en: 'Sobekhotep III', bio: 'من ملوك الأسرة الثالثة عشرة البارزين في النقوش.' },
+                    { h: '𓄤𓊵𓏏𓊪', tr: 'Nfr-ḥtp Ỉ', ar: 'نفر حتب الأول', en: 'Neferhotep I', bio: 'حكم أكثر من عقد وحافظ على نفوذ مصر في النوبة وجبيل.' },
+                    { h: '𓆊𓊵𓏏𓊪𓏤𓏤𓏤𓏤', tr: 'Sbk-ḥtp ỈV', ar: 'سوبك حتب الرابع', en: 'Sobekhotep IV', bio: 'أقوى ملوك الأسرة الثالثة عشرة وأكثرهم آثاراً في الكرنك وأبيدوس.' },
+                    { h: '𓇋𓃀𓇋𓄿𓅱', tr: 'Ỉb-ỉꜣw', ar: 'إيب ياو', en: 'Wahibre Ibiau', bio: 'من ملوك أواخر الأسرة الثالثة عشرة.' },
+                    { h: '𓌰𓄤𓇳', tr: 'Mr-nfr-Rꜥ Ỉy', ar: 'مر نفر رع آي', en: 'Merneferre Ay', bio: 'آخر ملوك الأسرة الثالثة عشرة الذين تركوا آثاراً في كل من مصر العليا والسفلى.' }
+                ]
+            },
+            {
+                code: 'الأسرة الرابعة عشرة (حكام محليون في الدلتا)',
+                period: 'نحو 1725 – 1650 ق.م',
+                note: 'حكام محليون في شرق الدلتا عاصروا أواخر الأسرة 13.',
+                kings: [
+                    { h: '𓇌𓂝𓈎𓃀𓅃', tr: 'Yꜥqb-Ḥr', ar: 'يعقوب حور', en: 'Yakubher', bio: 'من حكام الدلتا في الأسرة الرابعة عشرة؛ ورد اسمه على الجعارين.' },
+                    { h: '𓈖𓎛𓋭𓇌', tr: 'Nḥsy', ar: 'نحسي', en: 'Nehesy', bio: 'أشهر حكام الأسرة الرابعة عشرة في شرق الدلتا (أواريس وتانيس).' },
+                    { h: '𓐍𓇌𓈙𓇌', tr: 'Ḫyšy', ar: 'خيشي', en: 'Khishi', bio: 'من الحكام المحليين المنسوبين للأسرة الرابعة عشرة في الدلتا.' }
+                ]
+            },
+            {code: 'الأسرة الخامسة عشرة (ملوك الهكسوس)',
+                period: 'نحو 1650 – 1550 ق.م',
+                note: 'حكام الهكسوس العظام في أواريس (تل الضبعة).',
+                kings: [
+                    { h: '𓋭𓃭𓏏𓋭', tr: 'Šꜣrk / Salitis', ar: 'ساليتيس (شار)', en: 'Salitis', bio: 'مؤسس الأسرة الخامسة عشرة وحكم من أواريس.' },
+                    { h: '𓃀𓈖𓈖', tr: 'Bnon / Bknꜣn', ar: 'بنان (بكنان)', en: 'Bnon', bio: 'ثاني ملوك الهكسوس في الأسرة الخامسة عشرة.' },
+                    { h: '𓄿𓊪𓐍𓈖', tr: 'Apachnan', ar: 'أباخنان', en: 'Apachnan', bio: 'ثالث حكام الهكسوس العظام.' },
+                    { h: '𓋭𓃬𓈖𓇳', tr: 'Swsr-n-Rꜥ (Ḫyꜣn)', ar: 'خيان (سوسر إن رع)', en: 'Khyan', bio: 'من أشهر ملوك الهكسوس وعُثر على آثار تحمل اسمه في مناطق واسعة.' },
+                    { h: '𓉻𓃬𓇳', tr: 'ꜥꜣ-wsr-Rꜥ (Ỉppỉ)', ar: 'أبوفيس (عا وسر رع)', en: 'Apophis', bio: 'أقوى ملوك الهكسوس؛ خاض الصراع المباشر مع سقنن رع وكامس.' },
+                    { h: '𓐍𓅓𓅱𓂧𓇌', tr: 'Ḫꜣmwdy', ar: 'خامودي', en: 'Khamudi', bio: 'آخر ملوك الهكسوس في مصر؛ سقطت أواريس في عهده على يد أحمس الأول.' }
+                ]
+            },
+            {
+                code: 'الأسرة السادسة عشرة (حكام محليون في صعيد مصر)',
+                period: 'نحو 1650 – 1580 ق.م',
+                note: 'حكام محليون في طيبة وصعيد مصر بالتزامن مع الهكسوس.',
+                kings: [
+                    { h: '𓅙', tr: 'Ḏḥwty', ar: 'جحوتي (تحوتي)', en: 'Djehuti', bio: 'من أوائل حكام الأسرة السادسة عشرة في صعيد مصر.' },
+                    { h: '𓏠𓈖𓏏𓅱𓊵𓏏𓊪', tr: 'Mnṯw-ḥtp VỈ', ar: 'منتوحتب السادس', en: 'Mentuhotep VI', bio: 'من حكام الصعيد في الأسرة السادسة عشرة.' },
+                    { h: '𓎟𓁹𓂋𓄿𓅱', tr: 'Nb-ỉry-rꜣw Ỉ', ar: 'نب إيري راو الأول', en: 'Nebiryraw I', bio: 'حكم طيبة والصعيد لفترة طويلة وحافظ على استقرار الجنوب.' },
+                    { h: '𓊪𓊪𓇌𓋹', tr: 'Ppy-ꜥnḫ', ar: 'بيبي عنخ', en: 'Bebiankh', bio: 'من حكام صعيد مصر في الأسرة السادسة عشرة.' }
+                ]
+            },
+            {
+                code: 'الأسرة السابعة عشرة (أمراء الحرب والتحرير)',
+                period: 'نحو 1580 – 1550 ق.م',
+                note: 'أمراء طيبة الذين قادوا كفاح التحرير ضد الهكسوس حتى النصر على يد أحمس.',
+                kings: [
+                    { h: '𓇳𓊵𓏏𓊪', tr: 'Rꜥ-ḥtp', ar: 'رع حتب', en: 'Rahotep', bio: 'مؤسس الأسرة السابعة عشرة في طيبة؛ رمم المعابد في أبيدوس وقفط.' },
+                    { h: '𓇋𓈖𓏏𓆑', tr: 'Ỉntf V / VỈ', ar: 'إنتف الخامس (أو السادس)', en: 'Intef V / VI', bio: 'من أمراء طيبة في الأسرة السابعة عشرة.' },
+                    { h: '𓋭𓈖𓐍𓏏𓈖𓇳', tr: 'Snḫt-n-Rꜥ (Ỉꜥḥ-ms)', ar: 'سناخت إن رع (أحمس الأكبر)', en: 'Senakhtenre Ahmose', bio: 'والد سقنن رع وجد أحمس الأول.' },
+                    { h: '𓋭𓈎𓈖𓈖𓇳', tr: 'Sqn-n-Rꜥ Tꜣꜥ', ar: 'سقنن رع تاعا الثاني', en: 'Seqenenre Tao II', bio: 'بطل معارك التحرير الأولى ضد الهكسوس واستشهد في ساحة القتال.' },
+                    { h: '𓂓𓄟𓋭', tr: 'Kꜣ-ms', ar: 'كامس', en: 'Kamose', bio: 'الابن الأكبر لسقنن رع؛ حاصر أواريس وحقق انتصارات حاسمة قبل أن يتم أخوه **أحمس** طرد الهكسوس وتأسيس الأسرة 18.' }
+                ]
+            }
+        ]
+    },
+    {
+        id: 'new-kingdom',
+        name: 'الدولة الحديثة',
+        period: 'نحو 1550 – 1069 ق.م',
+        summary: 'عصر الإمبراطورية المصرية العظمى ووادي الملوك والكرنك والأقصر (الأسرات 18، 19، 20).',
+        dynasties: [
+            {
+                code: 'الأسرة الثامنة عشرة',
+                period: 'نحو 1550 – 1295 ق.م',
+                note: 'تأسيس الإمبراطورية على يد أحمس وتحتمس الثالث وعصر حتشبسوت وإخناتون وتوت عنخ آمون.',
+                kings: [
+                    { h: '𓇋𓂝𓎛𓄟𓋭', tr: 'Nb-pḥty-Rꜥ (Ỉꜥḥ-ms Ỉ)', ar: 'أحمس الأول', en: 'Ahmose I', bio: 'طارد الهكسوس وموحد البلاد ومؤسس الأسرة الثامنة عشرة والدولة الحديثة.' },
+                    { h: '𓇋𓏠𓈖𓊵𓏏𓊪', tr: 'Ḏsr-kꜣ-Rꜥ (Ỉmn-ḥtp Ỉ)', ar: 'أمنحتب الأول', en: 'Amenhotep I', bio: 'أسس طائفة عمال دير المدينة وازدهرت في عهده الفنون.' },
+                    { h: '𓅙𓄟𓋭', tr: 'ꜥꜣ-ḫpr-kꜣ-Rꜥ (Ḏḥwty-ms Ỉ)', ar: 'تحتمس الأول', en: 'Thutmose I', bio: 'وصل بحدود مصر إلى نهر الفرات وأول من اتخذ مقبرة في وادي الملوك.' },
+                    { h: '𓅙𓄟𓋭𓏤𓏤', tr: 'ꜥꜣ-ḫpr-n-Rꜥ (Ḏḥwty-ms ỈỈ)', ar: 'تحتمس الثاني', en: 'Thutmose II', bio: 'زوج حتشبسوت ووالد تحتمس الثالث.' },
+                    { h: '𓄂𓏏𓈙𓊪𓋭𓅱𓏏', tr: 'Mꜣꜥt-kꜣ-Rꜥ (Ḥꜣt-špswt)', ar: 'حتشبسوت', en: 'Hatshepsut', bio: 'حكمت كفرعون بكامل الألقاب، وأرسلت رحلة بونت وشيدت معبد الدير البحري.' },
+                    { h: '𓅙𓄟𓋭𓏤𓏤𓏤', tr: 'Mn-ḫpr-Rꜥ (Ḏḥwty-ms ỈỈỈ)', ar: 'تحتمس الثالث', en: 'Thutmose III', bio: 'أعظم قائد عسكري في تاريخ مصر القديم؛ انتصر في مجدو وأسس إمبراطورية مترامية الأطراف.' },
+                    { h: '𓇋𓏠𓈖𓊵𓏏𓊪𓏤𓏤', tr: 'ꜥꜣ-ḫprw-Rꜥ (Ỉmn-ḥtp ỈỈ)', ar: 'أمنحتب الثاني', en: 'Amenhotep II', bio: 'اشتهر بالقوة والمهارة القتالية وحافظ على هيبة الإمبراطورية.' },
+                    { h: '𓅙𓄟𓋭𓏤𓏤𓏤𓏤', tr: 'Mn-ḫprw-Rꜥ (Ḏḥwty-ms ỈV)', ar: 'تحتمس الرابع', en: 'Thutmose IV', bio: 'صاحب لوحة الحلم بين يدي أبي الهول وموطد السلام مع ميتاني.' },
+                    { h: '𓇋𓏠𓈖𓊵𓏏𓊪𓏤𓏤𓏤', tr: 'Nb-mꜣꜥt-Rꜥ (Ỉmn-ḥtp ỈỈỈ)', ar: 'أمنحتب الثالث', en: 'Amenhotep III', bio: 'عصر الذروة والرخاء والعمارة الفخمة في الأقصر وطيبة.' },
+                    { h: '𓇋𓏏𓈖𓅜', tr: 'Ꜣḫ-n-Ỉtn (Ỉmn-ḥtp ỈV)', ar: 'إخناتون (أمنحتب الرابع)', en: 'Akhenaten (Amenhotep IV)', bio: 'دعا لعبادة آتون وأسس العاصمة أخيتاتون في تل العمارنة.' },
+                    { h: '𓋭𓏠𓈖𓐍𓂓𓇳', tr: 'Smnḫ-kꜣ-Rꜥ / Nfr-nfrw-Ỉtn', ar: 'سمنخ كارع (أو نفر نفرو أتون)', en: 'Smenkhkare / Neferneferuaten', bio: 'حكم لفترة قصيرة في ختام عصر العمارنة.' },
+                    { h: '𓏏𓅱𓏏𓋹𓇋𓏠𓈖', tr: 'Twt-ꜥnḫ-Ỉmn', ar: 'توت عنخ آمون', en: 'Tutankhamun', bio: 'أعاد عبادة آمون وطيبة، واشتهرت مقبرته الذهبية الكاملة في وادي الملوك.' },
+                    { h: '𓇋𓇌', tr: 'Ỉy', ar: 'آي', en: 'Ay', bio: 'خلف توت عنخ آمون لفترة قصيرة.' },
+                    { h: '𓅃𓅓𓎛𓃀', tr: 'Ḥr-m-ḥb', ar: 'حور محب', en: 'Horemheb', bio: 'أعاد الانضباط الإداري والقانوني للبلاد في نهاية الأسرة الثامنة عشرة.' }
+                ]
+            },
+            {code: 'الأسرة التاسعة عشرة',
+                period: 'نحو 1295 – 1186 ق.م',
+                note: 'عصر الرعامسة الأول ومعركة قادش ومعاهدة السلام ومعابد أبو سمبل.',
+                kings: [
+                    { h: '𓇳𓄟𓋭', tr: 'Rꜥ-ms-sw Ỉ', ar: 'رمسيس الأول', en: 'Ramesses I', bio: 'مؤسس الأسرة التاسعة عشرة.' },
+                    { h: '𓋭𓏏𓇌', tr: 'Sty Ỉ', ar: 'سيتي الأول', en: 'Seti I', bio: 'شيد معبد أبيدوس البديع واستعاد النفوذ المصري في الشام.' },
+                    { h: '𓇳𓄟𓋭𓏤𓏤', tr: 'Rꜥ-ms-sw ỈỈ', ar: 'رمسيس الثاني', en: 'Ramesses II', bio: 'حكم 66 عاماً؛ خاض معركة قادش ووقّع أول معاهدة سلام دولية وشيد أبو سمبل والرمسيوم.' },
+                    { h: '𓌰𓈖𓊪𓏏𓍭', tr: 'Mr-n-Ptḥ', ar: 'مرنبتاح', en: 'Merenptah', bio: 'صدّ هجمات الليبيين وشعوب البحر وترك لوحة الانتصار الشهيرة.' },
+                    { h: '𓇋𓏠𓈖𓄟𓋭', tr: 'Ỉmn-ms', ar: 'أمنمسه', en: 'Amenmesse', bio: 'ملك مغتصب للعرش حكم في صعيد مصر.' },
+                    { h: '𓋭𓏏𓇌𓏤𓏤', tr: 'Sty ỈỈ', ar: 'سيتي الثاني', en: 'Seti II', bio: 'استعاد وحدة العرش بعد فترة الاضطراب.' },
+                    { h: '𓅭𓊪𓏏𓍭', tr: 'Sꜣ-Ptḥ', ar: 'سبتاح', en: 'Siptah', bio: 'تولى الحكم شاباً تحت وصاية توسرت وباي.' },
+                    { h: '𓏏𓄿𓃬𓂋𓏏', tr: 'Tꜣ-wsrt', ar: 'توسرت', en: 'Twosret', bio: 'آخر حكام الأسرة التاسعة عشرة؛ حكمت كملكة فرعون.' }
+                ]
+            },
+            {
+                code: 'الأسرة العشرون (عصر الرعامسة الثاني)',
+                period: 'نحو 1186 – 1069 ق.م',
+                note: 'انتصارات رمسيس الثالث على شعوب البحر ثم تتابع الرعامسة حتى رمسيس الحادي عشر.',
+                kings: [
+                    { h: '𓋭𓏏𓈖𓐍𓏏', tr: 'Stẖ-nḫt', ar: 'ست ناخت', en: 'Setnakhte', bio: 'مؤسس الأسرة العشرين ومستعيد الاستقرار.' },
+                    { h: '𓇳𓄟𓋭𓏤𓏤𓏤', tr: 'Rꜥ-ms-sw ỈỈỈ', ar: 'رمسيس الثالث', en: 'Ramesses III', bio: 'آخر الفراعنة المحاربين العظام؛ هزم شعوب البحر وبنى معبد مدينة هابو.' },
+                    { h: '𓇳𓄟𓋭𓏤𓏤𓏤𓏤', tr: 'Rꜥ-ms-sw ỈV', ar: 'رمسيس الرابع', en: 'Ramesses IV', bio: 'أرسل بعثات كبرى إلى وادي الحمامات.' },
+                    { h: '𓇳𓄟𓋭', tr: 'Rꜥ-ms-sw V', ar: 'رمسيس الخامس', en: 'Ramesses V', bio: 'يرتبط بعصره بردية ويلبور الضريبية الشهيرة.' },
+                    { h: '𓇳𓄟𓋭', tr: 'Rꜥ-ms-sw VỈ', ar: 'رمسيس السادس', en: 'Ramesses VI', bio: 'صاحب المقبرة الملكية الشهيرة في وادي الملوك.' },
+                    { h: '𓇳𓄟𓋭', tr: 'Rꜥ-ms-sw VỈỈ', ar: 'رمسيس السابع', en: 'Ramesses VII', bio: 'من ملوك الرعامسة في منتصف الأسرة العشرين.' },
+                    { h: '𓇳𓄟𓋭', tr: 'Rꜥ-ms-sw VỈỈỈ', ar: 'رمسيس الثامن', en: 'Ramesses VIII', bio: 'حكم لفترة قصيرة في الأسرة العشرين.' },
+                    { h: '𓇳𓄟𓋭', tr: 'Rꜥ-ms-sw ỈX', ar: 'رمسيس التاسع', en: 'Ramesses IX', bio: 'شهد عهده التحقيقات الشهيرة في سرقات مقابر طيبة.' },
+                    { h: '𓇳𓄟𓋭', tr: 'Rꜥ-ms-sw X', ar: 'رمسيس العاشر', en: 'Ramesses X', bio: 'سلف رمسيس الحادي عشر.' },
+                    { h: '𓇳𓄟𓋭', tr: 'Rꜥ-ms-sw XỈ', ar: 'رمسيس الحادي عشر', en: 'Ramesses XI', bio: 'آخر ملوك الأسرة العشرين والدولة الحديثة؛ انقسمت السلطة في أواخر عهده بين سمندس وحريحور.' }
+                ]
+            }
+        ]
+    },
+    {
+        id: 'third-intermediate',
+        name: 'عصر الانتقال الثالث',
+        period: 'نحو 1069 – 664 ق.م',
+        summary: 'يشمل الأسرات من 21 إلى 25 (تانيس، الليبيون، سايس الأولى، والكوشيون).',
+        dynasties: [
+            {
+                code: 'الأسرة الحادية والعشرون (أسرة تانيس)',
+                period: 'نحو 1069 – 945 ق.م',
+                note: 'حكم تانيس (صان الحجر) في الشمال بالتوازي مع كهنة آمون في طيبة.',
+                kings: [
+                    { h: '𓈖𓋭𓃀𓈖𓃀𓊽', tr: 'Ns-bꜣ-nb-ḏd (Smnds)', ar: 'سمندس', en: 'Smendes', bio: 'مؤسس الأسرة الحادية والعشرين في تانيس.' },
+                    { h: '𓇋𓏠𓈖𓇓', tr: 'Ỉmn-m-nỉswt', ar: 'أمنم نيسوت', en: 'Amenemnisu', bio: 'ثاني ملوك الأسرة الحادية والعشرين.' },
+                    { h: '𓊪𓋭𓃀𓈍𓈖𓊖', tr: 'Pꜣ-sbꜣ-ḫꜥ-n-nỉwt Ỉ', ar: 'بسوسنس الأول', en: 'Psusennes I', bio: 'اكتُشفت مقبرته الملكية الكاملة وقناعه الذهبي في تانيس.' },
+                    { h: '𓇋𓏠𓈖𓅓𓇋𓊪𓏏', tr: 'Ỉmn-m-ỉpt', ar: 'أمنموبي', en: 'Amenemope', bio: 'رابع ملوك أسرة تانيس.' },
+                    { h: '𓃬𓂓𓈖', tr: 'Wsrkn ꜥꜣ', ar: 'أوسركون الأكبر', en: 'Osorkon the Elder', bio: 'من أوائل الأمراء من أصل ليبي على عرش تانيس.' },
+                    { h: '𓅭𓇋𓏠𓈖', tr: 'Sꜣ-Ỉmn', ar: 'سي آمون', en: 'Siamun', bio: 'من أقوى ملوك الأسرة الحادية والعشرين في تانيس.' },
+                    { h: '𓊪𓋭𓃀𓈍𓈖𓊖𓏤𓏤', tr: 'Pꜣ-sbꜣ-ḫꜥ-n-nỉwt ỈỈ', ar: 'بسوسنس الثاني', en: 'Psusennes II', bio: 'آخر ملوك الأسرة الحادية والعشرين.' }
+                ]
+            },
+            {code: 'الأسرة الثانية والعشرون (الأسرة الليبية / البوباسطية)',
+                period: 'نحو 945 – 715 ق.م',
+                note: 'أبرز ملوك الأسرة الثانية والعشرين من تل بسطة.',
+                kings: [
+                    { h: '𓈙𓈙𓈖𓈎', tr: 'Ššnq Ỉ', ar: 'شيشنق الأول', en: 'Shoshenq I', bio: 'مؤسس الأسرة الثانية والعشرين؛ أعاد توحيد البلاد وقاد حملة في بلاد الشام وسجلها على بوابة الكرنك.' },
+                    { h: '𓃬𓂓𓈖', tr: 'Wsrkn Ỉ', ar: 'أوسركون الأول', en: 'Osorkon I', bio: 'قدم هبات ذهبية ضخمة للمعابد المصرية.' },
+                    { h: '𓈙𓈙𓈖𓈎𓏤𓏤', tr: 'Ššnq ỈỈ', ar: 'شيشنق الثاني', en: 'Shoshenq II', bio: 'عُثر على تابوته الفضي وقناعه الذهبي في تانيس.' },
+                    { h: '𓏏𓂓𓃭𓏏', tr: 'Tklt Ỉ', ar: 'تاكيلوت الأول', en: 'Takelot I', bio: 'ابن أوسركون الأول.' },
+                    { h: '𓃬𓂓𓈖𓏤𓏤', tr: 'Wsrkn ỈỈ', ar: 'أوسركون الثاني', en: 'Osorkon II', bio: 'شيد صرح عيد السد في تل بسطة.' },
+                    { h: '𓈙𓈙𓈖𓈎𓏤𓏤𓏤', tr: 'Ššnq ỈỈỈ', ar: 'شيشنق الثالث', en: 'Shoshenq III', bio: 'حكم لفترة طويلة شهدت ظهور ملوك موازين في الأسرة 23.' },
+                    { h: '𓈙𓈙𓈖𓈎𓏤𓏤𓏤𓏤', tr: 'Ššnq ỈV', ar: 'شيشنق الرابع', en: 'Shoshenq IV', bio: 'من ملوك الأسرة الثانية والعشرين.' },
+                    { h: '𓊪𓄿𓅓𓇌', tr: 'Pꜣ-mỉ', ar: 'بامي', en: 'Pami', bio: 'من ملوك أواخر الأسرة الثانية والعشرين.' },
+                    { h: '𓈙𓈙𓈖𓈎', tr: 'Ššnq V', ar: 'شيشنق الخامس', en: 'Shoshenq V', bio: 'حكم في شرق الدلتا.' },
+                    { h: '𓃬𓂓𓈖', tr: 'Wsrkn ỈV', ar: 'أوسركون الرابع', en: 'Osorkon IV', bio: 'آخر ملوك الأسرة الثانية والعشرين؛ عاصر حملة بعنخي الكوشي.' }
+                ]
+            },
+            {
+                code: 'الأسرة الثالثة والعشرون',
+                period: 'نحو 818 – 715 ق.م',
+                note: 'ملوك حكموا بالتوازي مع الأسرة 22 في الصعيد والدلتا.',
+                kings: [
+                    { h: '𓊪𓂧𓃀𓋭𓏏', tr: 'Pꜣ-dỉ-Bꜣstt Ỉ', ar: 'بيدوباست الأول', en: 'Pedubast I', bio: 'مؤسس الأسرة الثالثة والعشرين.' },
+                    { h: '𓈙𓈙𓈖𓈎', tr: 'Ššnq VỈ', ar: 'شيشنق السادس', en: 'Shoshenq VI', bio: 'خلف بيدوباست الأول في طيبة.' },
+                    { h: '𓃬𓂓𓈖', tr: 'Wsrkn ỈỈỈ', ar: 'أوسركون الثالث', en: 'Osorkon III', bio: 'من أبرز ملوك الأسرة الثالثة والعشرين في الصعيد.' },
+                    { h: '𓏏𓂓𓃭𓏏', tr: 'Tklt ỈỈỈ', ar: 'تاكيلوت الثالث', en: 'Takelot III', bio: 'ابن أوسركون الثالث وشريكه في الحكم.' },
+                    { h: '𓂋𓅱𓂧𓇋𓏠𓈖', tr: 'Rwd-Ỉmn', ar: 'رود أمون', en: 'Rudamun', bio: 'آخر ملوك الأسرة الثالثة والعشرين البارزين.' }
+                ]
+            },
+            {
+                code: 'الأسرة الرابعة والعشرون (أسرة سايس الأولى)',
+                period: 'نحو 727 – 715 ق.م',
+                note: 'حكام صا الحجر في غرب الدلتا قبل توحيد الكوشيين لمصر.',
+                kings: [
+                    { h: '𓏏𓆑𓈖𓐍𓏏', tr: 'Tꜣy.f-nḫt', ar: 'تف ناخت', en: 'Tefnakht', bio: 'أمير سايس الذي قاد تحالف الدلتا ضد تقدم بعنخي شمالاً.' },
+                    { h: '𓃀𓂓𓈖𓂋𓈖𓆑', tr: 'Bꜣk-n-rn.f', ar: 'با كن رن إف (بوخوريس)', en: 'Bakenranef (Bocchoris)', bio: 'اشتهر بالتشريعات والإصلاحات القانونية في سايس.' }
+                ]
+            },
+            {
+                code: 'الأسرة الخامسة والعشرون (الأسرة الكوشية / النوبية)',
+                period: 'نحو 747 – 656 ق.م',
+                note: 'ملوك نبتة الذين حكموا مصر وأحيوا التقاليد الكلاسيكية.',
+                kings: [
+                    { h: '𓊪𓋹𓇌', tr: 'Pꜥnḫy / Pỉy', ar: 'بعنخي (بيي)', en: 'Piye (Piankhy)', bio: 'مؤسس حكم الأسرة الخامسة والعشرين في مصر؛ سجل انتصاره وتوحيده للبلاد على لوحة النصر بجبل البركل.' },
+                    { h: '𓈙𓃀𓂓', tr: 'Šbꜣkꜣ', ar: 'شباكا', en: 'Shabaka', bio: 'ثبّت الحكم في منف وأمر بنسخ لاهوت منف على حجر شباكا.' },
+                    { h: '𓈙𓃀𓏏𓂓', tr: 'Šbtkw', ar: 'شبتكو', en: 'Shebitku', bio: 'ثالث ملوك الأسرة الكوشية.' },
+                    { h: '𓏏𓉔𓂋𓈎', tr: 'Tꜣ-ḥrqꜣ', ar: 'طهارقة', en: 'Taharqa', bio: 'أعظم ملوك الأسرة الخامسة والعشرين؛ شيد آثاراً كبرى في الكرنك وواجه الغزو الآشوري.' },
+                    { h: '𓏏𓈖𓏏𓇋𓏠𓈖', tr: 'Tꜣ-nwt-Ỉmn', ar: 'تنوت أماني', en: 'Tantamani', bio: 'آخر ملوك الأسرة الخامسة والعشرين في مصر.' }
+                ]
+            }
+        ]
+    },
+    {
+        id: 'late-period',
+        name: 'العصر المتأخر',
+        period: 'نحو 664 – 332 ق.م',
+        summary: 'يشمل الأسرة السادسة والعشرين الصاوية (عصر النهضة)، والاحتلال الفارسي، وآخر الأسر المصرية الوطنية (28، 29، 30)، ثم الأسرة 31.',
+        dynasties: [
+            {
+                code: 'الأسرة السادسة والعشرون (الأسرة الصاوية - عصر النهضة)',
+                period: 'نحو 664 – 525 ق.م',
+                note: 'نهضة فنية ومعمارية واقتصادية كبرى أعادت إحياء طراز الدولة القديمة.',
+                kings: [
+                    { h: '𓍞𓄂𓇳', tr: 'Psꜣmtk Ỉ', ar: 'إبسماتيك الأول', en: 'Psamtik I', bio: 'مؤسس الأسرة السادسة والعشرين الصاوية؛ أنهى النفوذ الآشوري وأعاد توحيد مصر.' },
+                    { h: '𓈖𓂓𓅱', tr: 'Nkw ỈỈ', ar: 'نخاو الثاني', en: 'Necho II', bio: 'اهتم بالأسطول البحري وحفر قناة تربط النيل بالبحر الأحمر وأرسل بعثة للدوران حول أفريقيا.' },
+                    { h: '𓄤𓄂𓇳', tr: 'Psꜣmtk ỈỈ', ar: 'إبسماتيك الثاني', en: 'Psamtik II', bio: 'قاد حملة جنوبية إلى النوبة وواصل النهضة العمرانية.' },
+                    { h: '𓍞𓄂𓇳', tr: 'Wꜣḥ-ỉb-Rꜥ', ar: 'أبريس (واح إيب رع)', en: 'Apries', bio: 'رابع ملوك الأسرة الصاوية؛ انتهى حكمه بصراع داخلي صعد بعده أحمس الثاني.' },
+                    { h: '𓇋𓂝𓎛𓄟𓋭', tr: 'Ỉꜥḥ-ms ỈỈ', ar: 'أحمس الثاني (أمازيس)', en: 'Amasis (Ahmose II)', bio: 'حكم نحو 44 عاماً من الرخاء والازدهار والتبادل التجاري الواسع مع الإغريق.' },
+                    { h: '𓋹𓂓𓈖𓇳', tr: 'Psꜣmtk ỈỈỈ', ar: 'إبسماتيك الثالث', en: 'Psamtik III', bio: 'آخر ملوك الأسرة السادسة والعشرين؛ هُزم أمام الغزو الفارسي بقيادة قمبيز عام 525 ق.م.' }
+                ]
+            },
+            {code: 'الأسرة السابعة والعشرون (الاحتلال الفارسي الأول)',
+                period: '525 – 404 ق.م',
+                note: 'ملوك الفرس الأخمينيون الذين حكموا مصر.',
+                kings: [
+                    { h: '𓈎𓅓𓃀𓇌𓆓', tr: 'Kmbḏ', ar: 'قمبيز الثاني', en: 'Cambyses II', bio: 'غزا مصر عام 525 ق.م وأسس الأسرة السابعة والعشرين.' },
+                    { h: '𓂧𓂋𓇌𓅱𓈙', tr: 'Drywš Ỉ', ar: 'دارا الأول', en: 'Darius I', bio: 'أتم حفر قناة السويس القديمة وشيد معبد هيبس في الواحات الخارجة.' },
+                    { h: '𓐍𓈙𓇌𓂋𓈙', tr: 'Ḫšyꜣrš Ỉ', ar: 'خشايارشا الأول (زركسيس)', en: 'Xerxes I', bio: 'ثالث ملوك الفرس في الأسرة السابعة والعشرين.' },
+                    { h: '𓄿𓂋𓏏𓐍𓈙𓋭', tr: 'Ỉrtḫšsš Ỉ', ar: 'أرتحشستا الأول', en: 'Artaxerxes I', bio: 'رابع ملوك الأسرة السابعة والعشرين.' },
+                    { h: '𓂧𓂋𓇌𓅱𓈙𓏤𓏤', tr: 'Drywš ỈỈ', ar: 'دارا الثاني', en: 'Darius II', bio: 'آخر ملوك الاحتلال الفارسي الأول قبل ثورة أميرتايوس.' }
+                ]
+            },
+            {
+                code: 'الأسرة الثامنة والعشرون',
+                period: '404 – 399 ق.م',
+                note: 'تحرير مصر من الاحتلال الفارسي الأول.',
+                kings: [
+                    { h: '𓇋𓏠𓈖𓁹𓂞𓋭', tr: 'Ỉmn-ỉr-dỉ-s', ar: 'أميرتايوس', en: 'Amyrtaeus', bio: 'الملك الوحيد في الأسرة الثامنة والعشرين؛ قاد الثورة الوطنية وحرر مصر من الفرس.' }
+                ]
+            },
+            {
+                code: 'الأسرة التاسعة والعشرون (الأسرة المنديسية)',
+                period: '399 – 380 ق.م',
+                note: 'حكم ملوك منديس (تل الربع) في الدلتا.',
+                kings: [
+                    { h: '𓈖𓄿𓇌𓆑𓉻𓂋𓅱𓂧', tr: 'Nꜣy.f-ꜥꜣ-rwd Ỉ', ar: 'نفريتس الأول', en: 'Nepherites I', bio: 'مؤسس الأسرة التاسعة والعشرين في منديس.' },
+                    { h: '𓎛𓂓𓂋', tr: 'Ḥkr', ar: 'هاكور (أخوريس)', en: 'Hakor (Achoris)', bio: 'دافع عن استقلال مصر وعزز تحالفاتها البحرية وبنى في الكرنك.' },
+                    { h: '𓈖𓄿𓇌𓆑𓉻𓂋𓅱𓂧𓏤𓏤', tr: 'Nꜣy.f-ꜥꜣ-rwd ỈỈ', ar: 'نفريتس الثاني', en: 'Nepherites II', bio: 'آخر ملوك الأسرة التاسعة والعشرين؛ حكم لأشهر قليلة.' }
+                ]
+            },
+            {
+                code: 'الأسرة الثلاثون (آخر الأسر الفرعونية الوطنية)',
+                period: '380 – 343 ق.م',
+                note: 'أسرة سمنود؛ آخر الأسر الفرعونية الوطنية في التاريخ المصري القديم.',
+                kings: [
+                    { h: '𓈖𓐍𓏏𓎟𓆑', tr: 'Nḫt-nb.f', ar: 'نختنبو الأول', en: 'Nectanebo I', bio: 'مؤسس الأسرة الثلاثين؛ أطلق حركة بناء ضخمة في المعابد المصرية وصدّ الغزو الفارسي.' },
+                    { h: '𓊽𓅃', tr: 'Ḏd-Ḥr', ar: 'تيوس (جد حور)', en: 'Teos (Djedhor)', bio: 'قاد حملة عسكرية في الشام ضد الفرس.' },
+                    { h: '𓈖𓐍𓏏𓅃𓎛𓃀', tr: 'Nḫt-Ḥr-ḥbt', ar: 'نختنبو الثاني (نخت حور حب)', en: 'Nectanebo II', bio: 'آخر ملك مصري وطني يحكم مصر في التاريخ القديم؛ اشتهر ببناء العديد من المعابد ونجح في صد هجوم فارسي أول، لكنه هُزم أمام الغزو الفارسي الثاني بقيادة أرتحشستا الثالث وفرّ إلى النوبة، وبذلك انتهى عصر الفراعنة الوطني إلى الأبد.' }
+                ]
+            },
+            {
+                code: 'الأسرة الحادية والثلاثون (الاحتلال الفارسي الثاني)',
+                period: '343 – 332 ق.م (11 عاماً فقط)',
+                note: 'أعقبت سقوط نختنبو الثاني واستمرت لمدة 11 عاماً فقط حتى دخول الإسكندر الأكبر مصر عام 332 ق.م.',
+                kings: [
+                    { h: '𓄿𓂋𓏏𓐍𓈙𓋭', tr: 'Ỉrtḫšsš ỈỈỈ', ar: 'أرتحشستا الثالث', en: 'Artaxerxes III', bio: 'أعاد الاحتلال الفارسي لمصر عام 343 ق.م بعد هزيمة نختنبو الثاني.' },
+                    { h: '𓄿𓂋𓋭𓋭', tr: 'Arses', ar: 'أرسيس', en: 'Arses', bio: 'حكم لفترة قصيرة خلال سنوات الاحتلال الفارسي الثاني.' },
+                    { h: '𓂧𓂋𓇌𓅱𓈙', tr: 'Drywš ỈỈỈ', ar: 'دارا الثالث', en: 'Darius III', bio: 'آخر ملوك الأسرة الحادية والثلاثين قبل أن يطرد الإسكندر الأكبر الفرس من مصر عام 332 ق.م.' }
+                ]
+            }
+        ]
+    }
+];
+
+/**
+ * ============================================================================
+ * 4. أهم ملكات مصر الفرعونية
+ * ============================================================================
+ */
+const FAMOUS_QUEENS = [
+    {
+        name: 'ميريت نيت',
+        en: 'Merneith',
+        dynasty: 'الأسرة الأولى (العصر العتيق)',
+        title: 'وصية على العرش وملكة أم',
+        hiero: '𓌰𓂋𓇌𓏏 𓈖𓇌𓏏',
+        story: 'تُعد من أقدم وأبرز الشخصيات النسائية في تاريخ الحكم المبكر؛ تولت الوصاية على العرش نيابة عن ابنها الملك دن، وحظيت بمقبرة ملكية ضخمة في أبيدوس ولوحة جنائزية رفيعة المستوى.'
+    },
+    {
+        name: 'حتب حرس الأولى',
+        en: 'Hetepheres I',
+        dynasty: 'الأسرة الرابعة (الدولة القديمة)',
+        title: 'أم الملك خوفو وزوجة سنفرو',
+        hiero: '𓊵𓏏𓊪 𓎛𓂋𓋭',
+        story: 'حلقة وصل محورية بين الأسرتين الثالثة والرابعة؛ اشتهرت بمقبرتها المكتشفة قرب هرم خوفو التي ضمت أثاثاً جنائزياً مذهباً يبرز دقة الصناعة والحرفية في الدولة القديمة.'
+    },
+    {
+        name: 'عنخ إس إن بيبي الأولى / الثانية',
+        en: 'Ankhnespepi I & II',
+        dynasty: 'الأسرة السادسة (الدولة القديمة)',
+        title: 'زوجتا الملك بيبي الأول وأمهتا ملوك الأسرة السادسة',
+        hiero: '𓋹 𓈖 𓋭 𓊪𓇋',
+        story: 'لعبن دوراً سياسياً ودينياً بارزاً في الدولة القديمة، وحملت عنخ إس إن بيبي الثانية ألقاباً ملكية رفيعة وسُجلت نقوشها في معابد سقارة.'
+    },
+    {
+        name: 'نفرت (أو نونيت / إم إس)',
+        en: 'Nofret & Queens of the Middle Kingdom',
+        dynasty: 'الأسرة الرابعة والثانية عشرة',
+        title: 'نماذج مكانة المرأة والملكة في الدولة القديمة والوسطى',
+        hiero: '𓄤𓆑𓂋𓏏',
+        story: 'تجسّد تماثيل ونقوش الملكات والأميرات في الدولة القديمة والوسطى مكانة المرأة الرفيعة في الأسرة والطقوس والزينة الملكية، كما برزت أميرات الأسرة الثانية عشرة بمجوهراتهن الفريدة في اللاهون ودهشور.'
+    },
+    {
+        name: 'تيتي شيري',
+        en: 'Tetisheri',
+        dynasty: 'نهاية الأسرة السابعة عشرة وبداية الثامنة عشرة',
+        title: 'جدة أحمس الأول ومُلهمة بيت التحرير الطيبي',
+        hiero: '𓏏𓏏𓇌 𓈙𓂋𓇌',
+        story: 'حظيت بتقدير استثنائي من حفيدها الملك أحمس الأول الذي أقام لها لوحة تذكارية ومجموعة جنائزية في أبيدوس تقديراً لدورها في مساندة أسرة طيبة خلال حرب التحرير ضد الهكسوس.'
+    },
+    {
+        name: 'أحمس نفرتاري',
+        en: 'Ahmose-Nefertari',
+        dynasty: 'الأسرة الثامنة عشرة (الدولة الحديثة)',
+        title: 'الزوجة الملكية العظمى وأم أمنحتب الأول',
+        hiero: '𓇋𓄿𓎛𓏠𓋭 𓄤𓆑𓂋𓏏 𓇋𓂋𓇌',
+        story: 'من أعظم ملكات الأسرة الثامنة عشرة؛ حملت لقب «الزوجة الثانية لآمون» وشغلت نفوذاً دينياً وسياسياً واسعاً، ثم أُلّهت لاحقاً وحظيت بتقديس خاص في دير المدينة.'
+    },
+    {
+        name: 'حتشبسوت',
+        en: 'Hatshepsut',
+        dynasty: 'الأسرة الثامنة عشرة (الدولة الحديثة)',
+        title: 'ملكة وفرعون مصر',
+        hiero: '𓄤𓆑𓂋𓅱 𓉔𓏏𓊪 𓆇',
+        story: 'تولت الوصاية على تحتمس الثالث ثم أعلنت نفسها ملكاً متوجاً بكامل الألقاب الملكية؛ حكمت نحو عقدين في ازدهار عمراني وتجاري، وأرسلت رحلة بونت وشيدت معبد الدير البحري الشهير.'
+    },
+    {
+        name: 'تيي',
+        en: 'Tiye',
+        dynasty: 'الأسرة الثامنة عشرة (الدولة الحديثة)',
+        title: 'زوجة أمنحتب الثالث وأم إخناتون',
+        hiero: '𓏏𓇌𓇌',
+        story: 'ملكة قوية الذكاء والنفوذ الدبلوماسي والسياسي؛ ظهرت إلى جوار زوجها أمنحتب الثالث في المراسلات الدولية والآثار، وبقيت شخصية مؤثرة خلال عصر العمارنة.'
+    },
+    {
+        name: 'نفرتيتي',
+        en: 'Nefertiti',
+        dynasty: 'الأسرة الثامنة عشرة (الدولة الحديثة)',
+        title: 'الزوجة الملكية العظمى في عصر العمارنة',
+        hiero: '𓄤𓆑𓂋 𓏏𓇌𓏏𓇌',
+        story: 'اشتهرت بجمالها الخالد وحضورها البارز في مشاهد العبادة والاحتفالات في أخيتاتون، وخلّد تمثالها النصفي الشهير ذروة الفن العمارني.'
+    },
+    {
+        name: 'عنخ إس إن آمون',
+        en: 'Ankhesenamun',
+        dynasty: 'الأسرة الثامنة عشرة (الدولة الحديثة)',
+        title: 'زوجة توت عنخ آمون',
+        hiero: '𓋹 𓈖 𓋭 𓇋𓅓𓈖',
+        story: 'عاشت فترة مليئة بالتحولات السياسية والدينية بين العمارنة وعودة طيبة، وظهرت على العرش الذهبي الشهير لتوت عنخ آمون في مشهد حميمي نادر.'
+    },
+    {
+        name: 'نفرتاري ميريت موت',
+        en: 'Nefertari Meritmut',
+        dynasty: 'الأسرة التاسعة عشرة (الدولة الحديثة)',
+        title: 'الزوجة الملكية العظمى لرمسيس الثاني',
+        hiero: '𓄤𓆑𓂋𓏏𓇌 𓌰𓂋𓇌 𓅌𓏏',
+        story: 'أحبّها رمسيس الثاني حباً جلياً؛ خصص لها معبداً صغيراً في أبو سمبل إلى جوار معبده الكبير، وتُعد مقبرتها في وادي الملكات من أروع المقابر المزينة في مصر القديمة.'
+    },
+    {
+        name: 'توسرت',
+        en: 'Twosret',
+        dynasty: 'نهاية الأسرة التاسعة عشرة (الدولة الحديثة)',
+        title: 'ملكة وحاكمة في ختام الأسرة التاسعة عشرة',
+        hiero: '𓏏𓄈𓋭𓂋𓏏',
+        story: 'تولت الحكم كملكة حاكمة في فترة مضطربة أواخر الأسرة التاسعة عشرة، وشيّدت مقبرة ملكية واسعة في وادي الملوك.'
+    },
+    {
+        name: 'كليوباترا السابعة',
+        en: 'Cleopatra VII Philopator',
+        dynasty: 'الأسرة البطلمية (العصر اليوناني الروماني)',
+        title: 'آخر ملكات البطالمة في مصر',
+        hiero: '𓈎𓃭𓇋𓍯𓊪𓂧𓂋𓄿',
+        story: 'عُرفت بثقافتها الواسعة ومهاراتها الدبلوماسية والسياسية في أواخر العصر البطلمي، وسعت للحفاظ على استقرار مصر واستقلالها النسبي أمام القوى الصاعدة في روما.'
+    }
+];
+
+/**
+ * ============================================================================
+ * 5. دليل الآلهة وأفلام AI وكورس الهيروغليفية
+ * ============================================================================
+ */
+const DEITIES_DATA = [
+    { name: 'آمون رع', hiero: '𓇋𓏠𓈖𓇳', domain: 'ملك الآلهة والريح والخصوبة والشمس في طيبة', desc: 'اتحد آمون (الخفي) مع رع ليصبح المعبود الإمبراطوري الأبرز في الدولة الحديثة، وارتبط اسمه بمعابد الكرنك والأقصر.' },
+    { name: 'رع / رع حور آختي', hiero: '𓇳𓏤𓅃', domain: 'إله الشمس والخلق والنظام الكوني', desc: 'يمثل قرص الشمس الذي يقطع السماء نهاراً ويواصل رحلته الليلية في العالم السفلي ليعود مشرقاً كل صباح.' },
+    { name: 'أوزيريس', hiero: '𓊨𓁹', domain: 'رب العالم الآخر والبعث والخلود والإنبات', desc: 'رمز البعث والحياة بعد الموت والعدالة في محكمة الموتى، وارتبط بفيضان النيل وتجدد الحياة.' },
+    { name: 'إيزيس', hiero: '𓊨𓏏𓆇', domain: 'إلهة الأمومة والحماية والسحر والحكمة', desc: 'الزوجة المخلصة لأوزيريس وأم حورس؛ اشتهرت بحمايتها وحكمتها وصارت من أشهر المعبودات المصرية في العالم القديم.' },
+    { name: 'حورس', hiero: '𓅃', domain: 'إله السماء والملكية وحامي الفرعون', desc: 'يُصوّر غالباً في هيئة صقر، ويمثل الملك الحي على عرش مصر وحامي الملكية والشرعية.' },
+    { name: 'حتحور', hiero: '𓉔𓏏𓅃', domain: 'إلهة الحب والبهجة والموسيقى والأمومة والغرب', desc: 'إلهة حنونة ومحبوبة ترتبط بالجمال والاحتفالات والترحيب بالمتوفى عند بوابات الغرب.' },
+    { name: 'أنوبيس', hiero: '𓃏', domain: 'حامي المقابر والتحنيط والمرشد في العالم الآخر', desc: 'يظهر في صورة ابن آوى أو برأس ابن آوى؛ يرتبط بصون الجسد وحفظ أختام المقبرة ووزن القلب.' },
+    { name: 'تحوت', hiero: '𓅙', domain: 'إله الحكمة والكتابة والعلوم والقمر والزمن', desc: 'راعِ الكتبة واللغة الهيروغليفية والحساب والتقويم، وسجل أحكام محكمة ماعت.' },
+    { name: 'ماعت', hiero: '𓁣', domain: 'تجسيد الحق والعدل والنظام والصدق والتوازن الكوني', desc: 'تُصوّر بريشة النعامة؛ يمثل الالتزام بماعت أساس استقرار الكون والمجتمع والسلطة العادلة.' },
+    { name: 'بتاح', hiero: '𓊪𓏏𓍭', domain: 'إله الخلق بالكلمة والفكر والحرف والصناعات في منف', desc: 'معبود منف الكبير وراعي الفنانين والحرفيين والمهندسين والمعماريين.' },
+    { name: 'سخمت', hiero: '𓋭𓐍𓅐𓏏', domain: 'لبؤة الحرب والبطش والشفاء والوقاية', desc: 'تجسّد القوة المهيبة والرهبة، وفي الوقت ذاته ترتبط بالطب والشفاء وتهدئة غضبها بالطقوس.' },
+    { name: 'سوبك', hiero: '𓆊', domain: 'إله القوة والخصوبة والمياه في الفيوم وكوم أمبو', desc: 'يُصوّر بهيئة تمساح أو برأس تمساح؛ يجمع بين القوة المائية والخصب والوفرة.' }
+];
+
+const AI_FILMS_DATA = [
+    {
+        id: 'film-osiris-isis',
+        title: 'أسطورة إيزيس وأوزيريس وبعث حورس',
+        era: 'الميثولوجيا المصرية القديمة',
+        synopsis: 'سرد بصري قصير يتابع رحلة إيزيس في جمع أجزاء أوزيريس، وحمايتها لابنها حورس في أحراش الدلتا، وصراعه المشروع لاستعادة عرش ماعت.',
+        videoUrl: ''
+    },
+    {
+        id: 'film-creation-nun',
+        title: 'نشأة الكون من مياه نون وتل البداية',
+        era: 'نصوص الخلق واللاهوت',
+        synopsis: 'تصوير سينمائي قصير لبزوغ تل البداية من مياه الأزل (نون) وظهور نور الشمس والنظام الكوني من قلب الفوضى البدائية.',
+        videoUrl: ''
+    },
+    {
+        id: 'film-ra-night-journey',
+        title: 'رحلة رع الليلية في العالم السفلي (الدوات)',
+        era: 'الأدب الجنائزي والكوني',
+        synopsis: 'مشهد درامي قصير لمركب الشمس وهو يعبر ساعات الليل الاثنتي عشرة متجاوزاً العقبات ليولد فجر جديد مع الإله خبري.',
+        videoUrl: ''
+    }
+];
+
+const COURSE_LEVELS = [
+    {
+        level: 1,
+        title: 'المستوى 1: أبجدية العلامات أحادية الصوت',
+        subtitle: 'تعرف على الحروف المفردة والاتجاه الصحيح لقراءة النقوش',
+        lectures: [
+            {
+                h: '𓄿 𓇋 𓅪 𓂝 𓊪 𓅓 𓈖 𓂋 𓋭 𓆑 𓏏',
+                tr: 'ꜣ - ỉ - w - ꜥ - p - m - n - r - s - f - t',
+                ar: 'أهم العلامات أحادية الصوت (Uniliterals)',
+                en: 'Core Uniliteral Signs',
+                note: 'العلامات أحادية الصوت تمثل صوتاً واحداً غالباً، وتُستخدم لتوضيح نطق العلامات الثنائية والثلاثية أو كتابة الكلمات والملاحق النحوية.'
+            },
+            {
+                h: '𓀀 𓁐 𓂻 𓏛 𓉐 𓊖 𓏤 𓏥',
+                tr: 'Determinatives & Structural Signs',
+                ar: 'المخصصات وعلامات الإفراد والجمع',
+                en: 'Determinatives and Number Markers',
+                note: 'تُقرأ النقوش دائماً باتجاه وجوه الكائنات الحية (الطيور، البشر، الحيوانات)؛ فإذا كانت الوجوه متجهة لليمين نبدأ القراءة من اليمين.'
+            }
+        ],
+        quiz: {
+            q: 'كيف نحدد اتجاه بداية قراءة نص هيروغليفي على جدار معبد؟',
+            opts: [
+                'باتجاه وجوه الطيور والحيوانات والبشر في النقش',
+                'من الأسفل إلى الأعلى دائماً دون استثناء',
+                'من اليسار إلى اليمين دائماً في كل النقوش'
+            ],
+            ans: 0
+        }
+    },
+    {
+        level: 2,
+        title: 'المستوى 2: العلامات الثنائية والثلاثية والمخصصات',
+        subtitle: 'كيف تتركب الكلمة الهيروغليفية من الجذر والمخصص؟',
+        lectures: [
+            {
+                h: '𓄤𓆑𓂋 • 𓋹𓈖𓐍 • 𓊵𓏏𓊪',
+                tr: 'nfr • ꜥnḫ • ḥtp',
+                ar: 'جذور ثلاثية مشهورة (جميل/طيب • حياة • سلام/قربان)',
+                en: 'Common Triliteral Roots',
+                note: 'غالباً ما تُكتب أحرف مكملة صوتية لتأكيد قراءة العلامة الثنائية أو الثلاثية؛ ففي (nfr) نجد حروفاً توضح نهاية النطق.'
+            },
+            {
+                h: '𓀀 𓁐 𓂻 𓏛 𓉐',
+                tr: 'Determinatives (مخصصات المعنى)',
+                ar: 'المخصصات لا تُنطق ولكنها تحدد المجال الدلالي للكلمة',
+                en: 'Determinatives clarify word meaning',
+                note: 'يأتي المخصص في نهاية الكلمة ليوضح نوعها: مثل (𓂻) للحركة، (𓏛) للكتابة والأفكار المجردة، (𓉐) للمباني والبيوت.'
+            }
+        ],
+        quiz: {
+            q: 'ما الوظيفة الأساسية للمخصص الهيروغليفي في نهاية الكلمة؟',
+            opts: [
+                'توضيح المجال الدلالي والمعنى دون أن يُنطق عادةً',
+                'تحويل الكلمة من مفرد إلى فعل ماضٍ',
+                'تحديد لون الحجر المستخدم في النقش'
+            ],
+            ans: 0
+        }
+    },
+    {
+        level: 3,
+        title: 'المستوى 3: الجمل والضمائر وحروف الجر',
+        subtitle: 'قراءة الجمل الأساسية والصيغ الشائعة في الآثار',
+        lectures: [
+            {
+                h: '𓇋𓅪𓀀𓌰𓂋𓍰',
+                tr: 'ỉw.ỉ mr.k',
+                ar: 'أنا أحبك',
+                en: 'I love you',
+                note: 'تُضاف ضمائر المتصل في نهاية الاسم أو الفعل أو حرف الجر، مثل: (ـك) للمخاطب المذكر، (ـف) للغائب المذكر.'
+            },
+            {
+                h: '𓊵𓏏𓊪 𓊨𓁹 • 𓅓 𓉐',
+                tr: 'ḥtp Wsỉr • m pr',
+                ar: 'قربان لأوزيريس • في البيت',
+                en: 'Offering to Osiris • in the house',
+                note: 'يُلاحظ في النصوص المصرية القديمة «التقديم التشريفي» حيث يُكتب اسم الإله أو الملك أولاً احتراماً حتى لو جاء متأخراً في الترتيب النحوي.'
+            }
+        ],
+        quiz: {
+            q: 'ماذا تعني الصيغة (𓅓 𓉐 / m pr)؟',
+            opts: [
+                'في البيت أو في المعبد',
+                'أهلاً بك في بيت الحياة',
+                'كلام الآلهة الجميل'
+            ],
+            ans: 0
+        }
+    }
+];
+
+/**
+ * ============================================================================
+ * 6. التنقل بين التبويبات والأدوات المساعدة
+ * ============================================================================
+ */
+function showToast(msg) {
+    const el = document.getElementById('toast-msg');
+    el.textContent = msg;
+    el.classList.add('visible');
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => el.classList.remove('visible'), 2500);
+}
+
+function switchTab(tabId) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    const target = document.getElementById(tabId);
+    if (target) target.classList.add('active');
+    const navBtn = document.querySelector(`.nav-btn[data-tab="${tabId}"]`);
+    if (navBtn) navBtn.classList.add('active');
+}
+
+document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+});
+
+function copyTextSafe(txt, label = 'تم النسخ') {
+    if (!txt) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => showToast(label)).catch(() => fallbackCopy(txt, label));
+    } else {
+        fallbackCopy(txt, label);
+    }
+}
+
+function fallbackCopy(txt, label) {
+    const ta = document.createElement('textarea');
+    ta.value = txt;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    showToast(label);
+}
+
+function copyElementValue(id) {
+    const el = document.getElementById(id);
+    if (el) copyTextSafe(el.value, 'تم نسخ النص الهيروغليفي');
+}
+
+/**
+ * ============================================================================
+ * 7. المحلل الصرفي ولوحة جاردنر
+ * ============================================================================
+ */
+let readingRTL = false;
+
+function toggleReadingDirection() {
+    readingRTL = !readingRTL;
+    const ta = document.getElementById('hiero-textarea');
+    const dirText = document.getElementById('dir-text');
+    if (readingRTL) {
+        ta.setAttribute('dir', 'rtl');
+        dirText.textContent = 'من اليمين إلى اليسار (←)';
+    } else {
+        ta.setAttribute('dir', 'ltr');
+        dirText.textContent = 'من اليسار إلى اليمين (→)';
+    }
+    analyzeHieroText();
+}
+
+function insertToken(token) {
+    const ta = document.getElementById('hiero-textarea');
+    const start = ta.selectionStart ?? ta.value.length;
+    const end = ta.selectionEnd ?? ta.value.length;
+    ta.value = ta.value.slice(0, start) + token + ta.value.slice(end);
+    ta.focus();
+    const nextPos = start + token.length;
+    ta.setSelectionRange(nextPos, nextPos);
+    analyzeHieroText();
+}
+
+function backspaceInput() {
+    const ta = document.getElementById('hiero-textarea');
+    const chars = Array.from(ta.value);
+    if (!chars.length) return;
+    chars.pop();
+    ta.value = chars.join('');
+    analyzeHieroText();
+}
+
+function resetAnalyzer() {
+    document.getElementById('hiero-textarea').value = '';
+    document.getElementById('reverse-search-input').value = '';
+    analyzeHieroText();
+}
+
+function loadClassicText(text) {
+    document.getElementById('hiero-textarea').value = text;
+    analyzeHieroText();
+}
+
+function analyzeHieroText() {
+    const raw = document.getElementById('hiero-textarea').value.trim();
+    const container = document.getElementById('analysis-results');
+
+    if (!raw) {
+        container.innerHTML = `
+            <div style="text-align:center; padding:30px 15px; color:var(--text-muted);">
+                <div class="hiero" style="font-size:2.6rem; color:var(--gold-main); margin-bottom:8px;">𓁹</div>
+                أدخل علامات هيروغليفية أو اختر صيغة أثرية لعرض النسخ الصوتي، المعنى بالعربية والإنجليزية، الوظيفة النحوية، وتفكيك كل علامة حسب جاردنر.
+            </div>
+        `;
+        return;
+    }
+
+    const fullDictMatch = matchWordInDictionary(raw);
+    const segments = raw.split(/\s+/).filter(Boolean);
+    let html = '';
+
+    if (fullDictMatch && segments.length > 1) {
+        html += `
+            <div class="word-card" style="border-color:var(--turquoise); background:rgba(45,212,191,0.06);">
+                <div class="word-card-header">
+                    <span class="word-hiero-main hiero">${raw}</span>
+                    <span class="grammar-tag" style="background:rgba(45,212,191,0.2); color:var(--turquoise);">عبارة / جملة متكاملة</span>
+                </div>
+                <div class="word-meaning-row">${fullDictMatch.ar} — <span class="en-text">${fullDictMatch.en}</span></div>
+                <div class="word-phonetic-row">النسخ الصوتي: <span class="translit">${fullDictMatch.tr}</span></div>
+            </div>
+        `;
+    }
+
+    segments.forEach((seg, idx) => {
+        const chars = Array.from(seg);
+        const orderedChars = readingRTL ? [...chars].reverse() : chars;
+        const dictHit = matchWordInDictionary(seg);
+
+        const phoneticParts = [];
+        let chipsHtml = '';
+
+        orderedChars.forEach(ch => {
+            const info = SIGN_LOOKUP.get(ch);
+            if (info) {
+                phoneticParts.push(info.p);
+                chipsHtml += `
+                    <div class="decomp-chip" onclick="inspectSign('${ch}')" style="cursor:pointer;">
+                        <span class="g-sym hiero">${ch}</span>
+                        <span class="g-cod">${info.c}</span>
+                        <span class="g-typ">${info.p}</span>
+                    </div>
+                `;
+            } else {
+                chipsHtml += `
+                    <div class="decomp-chip">
+                        <span class="g-sym hiero">${ch}</span>
+                        <span class="g-cod">رمز</span>
+                        <span class="g-typ">غير مصنف</span>
+                    </div>
+                `;
+            }
+        });
+
+        const phoneticStr = dictHit ? dictHit.tr : (phoneticParts.join('-') || '—');
+        const arabicMeaning = dictHit ? dictHit.ar : 'مقطع هيروغليفي قيد التفكيك الصوتي (راجع قيم العلامات أدناه)';
+        const englishMeaning = dictHit ? dictHit.en : 'Hieroglyphic segment (see sign breakdown below)';
+        const grammarRole = dictHit ? dictHit.gr : 'مقطع / تركيب';
+
+        html += `
+            <div class="word-card">
+                <div class="word-card-header">
+                    <span class="word-hiero-main hiero">${seg}</span>
+                    <span class="grammar-tag">#${idx + 1} • ${grammarRole}</span>
+                </div>
+                <div class="word-meaning-row">العربية: ${arabicMeaning}</div>
+                <div style="font-size:0.86rem; color:#cbd5e1; margin-bottom:4px;">English: <span class="en-text">${englishMeaning}</span></div>
+                <div class="word-phonetic-row">النسخ الصوتي: <span class="translit">${phoneticStr}</span></div>
+                <div class="signs-decomposition">${chipsHtml}</div>
+            </div>
+        `;
+    });
+
+    container.innerHTML = html;
+}
+
+function copyAnalysisSummary() {
+    const cards = Array.from(document.querySelectorAll('#analysis-results .word-card'));
+    if (!cards.length) {
+        showToast('لا يوجد تحليل لنسخه');
+        return;
+    }
+    const text = cards.map(c => c.innerText.trim()).join('\n------------------\n');
+    copyTextSafe(text, 'تم نسخ التحليل اللغوي');
+}
+
+document.getElementById('hiero-textarea').addEventListener('input', analyzeHieroText);
+
+document.getElementById('reverse-search-input').addEventListener('input', (e) => {
+    const q = e.target.value.trim().toLowerCase();
+    if (!q) return;
+    const found = getFullDictionary().find(item =>
+        item.ar.toLowerCase().includes(q) ||
+        item.en.toLowerCase().includes(q) ||
+        item.tr.toLowerCase().includes(q)
+    );
+    if (found) {
+        document.getElementById('hiero-textarea').value = found.h;
+        analyzeHieroText();
+    }
+});
+
+let activeGardinerCat = 'ALL';
+
+function initGardinerBoard() {
+    const tabsEl = document.getElementById('gardiner-cat-tabs');
+    const allBtn = `<button class="g-cat-btn special-tab active" data-gcat="ALL" onclick="selectGardinerCat('ALL', this)">🌟 الكل (${ALL_SIGNS.length})</button>`;
+    const catBtns = GARDINER_DATA.map(c =>
+        `<button class="g-cat-btn" data-gcat="${c.code}" onclick="selectGardinerCat('${c.code}', this)">${c.name}</button>`
+    ).join('');
+    tabsEl.innerHTML = allBtn + catBtns;
+    renderGardinerGrid();
+}
+
+function selectGardinerCat(code, btnEl) {
+    activeGardinerCat = code;
+    document.querySelectorAll('.g-cat-btn').forEach(b => b.classList.remove('active'));
+    if (btnEl) btnEl.classList.add('active');
+    renderGardinerGrid();
+}
+
+function inspectSign(glyph) {
+    const info = SIGN_LOOKUP.get(glyph);
+    if (!info) return;
+    document.getElementById('insp-glyph').textContent = info.g;
+    document.getElementById('insp-code').textContent = info.c;
+    document.getElementById('insp-type').textContent = info.t;
+    document.getElementById('insp-phonetic').textContent = info.p;
+    document.getElementById('insp-meaning').textContent = info.m;
+}
+
+function renderGardinerGrid() {
+    const q = (document.getElementById('gardiner-search').value || '').trim().toLowerCase();
+    const grid = document.getElementById('gardiner-signs-grid');
+
+    let pool = activeGardinerCat === 'ALL'
+        ? ALL_SIGNS
+        : ALL_SIGNS.filter(s => s.catCode === activeGardinerCat);
+
+    if (q) {
+        pool = pool.filter(s =>
+            s.c.toLowerCase().includes(q) ||
+            s.p.toLowerCase().includes(q) ||
+            s.m.toLowerCase().includes(q) ||
+            s.g.includes(q)
+        );
+    }
+
+    if (!pool.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:20px; color:var(--text-muted);">لا توجد علامات مطابقة لبحثك.</div>`;
+        return;
+    }
+
+    grid.innerHTML = pool.map(s => `
+        <div class="g-key" onclick="inspectSign('${s.g}'); insertToken('${s.g}');" title="${s.c} - ${s.m}">
+            <span class="sym hiero">${s.g}</span>
+            <span class="cod">${s.c}</span>
+            <span class="dsc">${s.m}</span>
+        </div>
+    `).join('');
+}
+
+document.getElementById('gardiner-search').addEventListener('input', renderGardinerGrid);
+
+/**
+ * ============================================================================
+ * 8. القاموس الموسع
+ * ============================================================================
+ */
+function renderDictionary() {
+    const q = (document.getElementById('dict-query').value || '').trim().toLowerCase();
+    const cat = document.getElementById('dict-cat-filter').value;
+    const container = document.getElementById('dict-cards-container');
+    const statsEl = document.getElementById('dict-stats-text');
+
+    let list = [];
+    if (cat === 'مفرداتي الخاصة') {
+        list = customEntries.map(e => ({ ...e, isCustom: true }));
+    } else {
+        const all = [
+            ...customEntries.map(e => ({ ...e, cat: e.cat || 'مفرداتي الخاصة', isCustom: true })),
+            ...FULL_STATIC_DICTIONARY
+        ];
+        list = cat === 'all' ? all : all.filter(item => item.cat === cat);
+    }
+
+    if (q) {
+        list = list.filter(item =>
+            item.ar.toLowerCase().includes(q) ||
+            item.en.toLowerCase().includes(q) ||
+            item.tr.toLowerCase().includes(q) ||
+            item.h.includes(q) ||
+            (item.gr && item.gr.toLowerCase().includes(q))
+        );
+    }
+
+    const totalCount = FULL_STATIC_DICTIONARY.length + customEntries.length;
+    statsEl.textContent = `إجمالي المداخل في القاموس: ${totalCount} (أساسي + مفرداتك الخاصة) | المعروض حالياً: ${list.length}`;
+
+    if (!list.length) {
+        container.innerHTML = `<div class="card" style="grid-column:1/-1; text-align:center; color:var(--text-muted);">لا توجد نتائج مطابقة في القاموس.</div>`;
+        return;
+    }
+
+    container.innerHTML = list.map(item => `
+        <div class="lex-card" onclick="openInAnalyzer('${item.h.replace(/'/g, "\\'")}')">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <span class="hiero" style="font-size:2rem; color:var(--gold-bright);">${item.h}</span>
+                <span class="badge-pill">${item.cat || 'مفردة'}</span>
+            </div>
+            <div style="font-size:1rem; font-weight:800; color:#fff;">${item.ar}</div>
+            <div style="font-size:0.86rem; color:#cbd5e1;">English: <span class="en-text">${item.en}</span></div>
+            <div style="font-size:0.82rem; color:var(--turquoise);">النطق: <span class="translit">${item.tr}</span></div>
+            <div style="font-size:0.74rem; color:var(--text-muted);">${item.gr || ''} • انقر للتحليل في المحلل</div>
+        </div>
+    `).join('');
+}
+
+function openInAnalyzer(hieroStr) {
+    document.getElementById('hiero-textarea').value = hieroStr;
+    analyzeHieroText();
+    switchTab('tab-analyzer');
+    showToast('تم إرسال الكلمة إلى المحلل الصرفي');
+}
+
+function toggleCustomForm() {
+    document.getElementById('custom-entry-form').classList.toggle('open');
+}
+
+function saveCustomEntry() {
+    const h = document.getElementById('new-hiero').value.trim();
+    const tr = document.getElementById('new-translit').value.trim();
+    const ar = document.getElementById('new-arabic').value.trim();
+    const en = document.getElementById('new-english').value.trim() || ar;
+    const gr = document.getElementById('new-grammar').value.trim() || 'مفردة مضافة';
+
+    if (!h || !ar) {
+        showToast('يرجى إدخال الرموز الهيروغليفية والمعنى بالعربية');
+        return;
+    }
+
+    customEntries.unshift({ h, tr: tr || '—', ar, en, gr, cat: 'مفرداتي الخاصة' });
+    localStorage.setItem('medu_netjer_custom_lexicon', JSON.stringify(customEntries));
+
+    ['new-hiero', 'new-translit', 'new-arabic', 'new-english', 'new-grammar'].forEach(id => {
+        document.getElementById(id).value = '';
+    });
+    toggleCustomForm();
+    renderDictionary();
+    showToast('تمت إضافة المفردة إلى قاموسك');
+}
+
+function exportCustomLexicon() {
+    const blob = new Blob([JSON.stringify(customEntries, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'medu-netjer-custom-lexicon.json';
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('تم تصدير المفردات الخاصة');
+}
+
+function importCustomLexicon(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (e) => {
+        try {
+            const parsed = JSON.parse(e.target.result);
+            if (Array.isArray(parsed)) {
+                customEntries = [...parsed, ...customEntries];
+                localStorage.setItem('medu_netjer_custom_lexicon', JSON.stringify(customEntries));
+                renderDictionary();
+                showToast('تم استيراد المفردات بنجاح');
+            }
+        } catch {
+            showToast('تعذر قراءة ملف JSON');
+        }
+    };
+    reader.readAsText(file);
+}
+
+document.getElementById('dict-query').addEventListener('input', renderDictionary);
+document.getElementById('dict-cat-filter').addEventListener('change', renderDictionary);
+
+/**
+ * ============================================================================
+ * 9. معمل صور النقوش والترجمة الفعلية
+ * ============================================================================
+ */
+let epigraphyImg = null;
+let invertFilter = false;
+let epigraphyPins = [];
+let cameraStream = null;
+
+function populatePinSignSelector() {
+    const sel = document.getElementById('pin-sign-selector');
+    sel.innerHTML = ALL_SIGNS.map(s =>
+        `<option value="${s.g}">${s.g} — ${s.c} (${s.p}) : ${s.m.slice(0, 34)}</option>`
+    ).join('');
+    sel.value = '𓄤';
+}
+
+function updateSelectedPinPreview() {
+    const val = document.getElementById('pin-sign-selector').value;
+    if (val) inspectSign(val);
+}
+
+function getFilterCssString() {
+    const c = document.getElementById('filter-contrast').value;
+    const b = document.getElementById('filter-brightness').value;
+    const g = document.getElementById('filter-gray').value;
+    const inv = invertFilter ? 'invert(100%)' : 'invert(0%)';
+    document.getElementById('val-contrast').textContent = `${c}%`;
+    document.getElementById('val-brightness').textContent = `${b}%`;
+    document.getElementById('val-gray').textContent = `${g}%`;
+    return `contrast(${c}%) brightness(${b}%) grayscale(${g}%) ${inv}`;
+}
+
+function applyEpigraphyFilters() {
+    const canvas = document.getElementById('epigraphy-canvas');
+    canvas.style.filter = getFilterCssString();
+    redrawEpigraphyCanvas();
+}
+
+function toggleInvertFilter() {
+    invertFilter = !invertFilter;
+    applyEpigraphyFilters();
+}
+
+function resetEpigraphyFilters() {
+    document.getElementById('filter-contrast').value = 120;
+    document.getElementById('filter-brightness').value = 105;
+    document.getElementById('filter-gray').value = 0;
+    invertFilter = false;
+    applyEpigraphyFilters();
+}
+
+function drawImageToCanvas(img) {
+    const video = document.getElementById('epigraphy-video');
+    const canvas = document.getElementById('epigraphy-canvas');
+    video.style.display = 'none';
+    canvas.style.display = 'block';
+
+    const maxW = 720;
+    const maxH = 440;
+    let w = img.width || 640;
+    let h = img.height || 380;
+    const ratio = Math.min(maxW / w, maxH / h, 1);
+    w = Math.round(w * ratio);
+    h = Math.round(h * ratio);
+
+    canvas.width = w;
+    canvas.height = h;
+    epigraphyImg = img;
+    redrawEpigraphyCanvas();
+}
+
+function redrawEpigraphyCanvas() {
+    const canvas = document.getElementById('epigraphy-canvas');
+    const ctx = canvas.getContext('2d');
+    if (!canvas.width || !canvas.height) return;
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (epigraphyImg) {
+        ctx.drawImage(epigraphyImg, 0, 0, canvas.width, canvas.height);
+    }
+
+    epigraphyPins.forEach((pin, idx) => {
+        if (pin.isSpace) return;
+        const px = pin.x * canvas.width;
+        const py = pin.y * canvas.height;
+
+        ctx.beginPath();
+        ctx.arc(px, py, 16, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(10, 19, 36, 0.88)';
+        ctx.fill();
+        ctx.lineWidth = 2.2;
+        ctx.strokeStyle = '#f5d061';
+        ctx.stroke();
+
+        ctx.font = '20px "Noto Sans Egyptian Hieroglyphs", sans-serif';
+        ctx.fillStyle = '#f5d061';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(pin.glyph, px, py + 1);
+
+        ctx.font = 'bold 11px Cairo, sans-serif';
+        ctx.fillStyle = '#2dd4bf';
+        ctx.fillText(`${idx + 1}`, px + 14, py - 12);
+    });
+}
+
+function loadSampleStela() {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="680" height="380" viewBox="0 0 680 380">
+        <defs>
+            <linearGradient id="st" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#3b2f1e"/>
+                <stop offset="100%" stop-color="#1e170e"/>
+            </linearGradient>
+        </defs>
+        <rect width="680" height="380" rx="18" fill="url(#st)"/>
+        <rect x="20" y="20" width="640" height="340" rx="12" fill="none" stroke="#c8a24a" stroke-width="4"/>
+        <text x="340" y="75" text-anchor="middle" fill="#e6c36a" font-size="24" font-family="Cairo, sans-serif">لوحة نقش أثرية — انقر لوضع دبابيس الرموز وترجمتها فعلياً</text>
+        <line x1="80" y1="155" x2="600" y2="155" stroke="#c8a24a" stroke-width="1.5" stroke-dasharray="6 4"/>
+        <line x1="80" y1="255" x2="600" y2="255" stroke="#c8a24a" stroke-width="1.5" stroke-dasharray="6 4"/>
+        <text x="340" y="315" text-anchor="middle" fill="#d6c7a5" font-size="17" font-family="Cairo, sans-serif">مثال سريع: اختر 𓇋 ثم 𓅪 ثم 𓀀 ثم 𓌰 ثم 𓂋 ثم 𓍰 لقراءة (أنا أحبك)</text>
+    </svg>`;
+    const img = new Image();
+    img.onload = () => {
+        epigraphyPins = [];
+        drawImageToCanvas(img);
+        updatePinsUI();
+    };
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
+
+function loadEpigraphyUpload(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+            epigraphyPins = [];
+            drawImageToCanvas(img);
+            updatePinsUI();
+        };
+        img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+}
+
+async function startEpigraphyCamera() {
+    try {
+        const video = document.getElementById('epigraphy-video');
+        const canvas = document.getElementById('epigraphy-canvas');
+        cameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+        video.srcObject = cameraStream;
+        video.style.display = 'block';
+        canvas.style.display = 'none';
+        showToast('تم تشغيل الكاميرا');
+    } catch {
+        showToast('تعذر الوصول للكاميرا، يمكنك رفع صورة مباشرة');
+    }
+}
+
+function snapCameraFrame() {
+    const video = document.getElementById('epigraphy-video');
+    if (!video.srcObject) {
+        showToast('شغّل الكاميرا أولاً');
+        return;
+    }
+    const tempCanvas = document.createElement('canvas');
+    tempCanvas.width = video.videoWidth || 640;
+    tempCanvas.height = video.videoHeight || 420;
+    tempCanvas.getContext('2d').drawImage(video, 0, 0, tempCanvas.width, tempCanvas.height);
+
+    if (cameraStream) {
+        cameraStream.getTracks().forEach(t => t.stop());
+        cameraStream = null;
+    }
+
+    const img = new Image();
+    img.onload = () => {
+        epigraphyPins = [];
+        drawImageToCanvas(img);
+        updatePinsUI();
+    };
+    img.src = tempCanvas.toDataURL('image/png');
+}
+
+document.getElementById('epigraphy-canvas').addEventListener('click', (e) => {
+    const canvas = e.currentTarget;
+    const rect = canvas.getBoundingClientRect();
+    const scaleX = canvas.width / rect.width;
+    const scaleY = canvas.height / rect.height;
+    const x = ((e.clientX - rect.left) * scaleX) / canvas.width;
+    const y = ((e.clientY - rect.top) * scaleY) / canvas.height;
+    const chosenGlyph = document.getElementById('pin-sign-selector').value || '𓄤';
+    const info = SIGN_LOOKUP.get(chosenGlyph);
+
+    epigraphyPins.push({
+        x,
+        y,
+        glyph: chosenGlyph,
+        code: info ? info.c : '',
+        phonetic: info ? info.p : '',
+        meaning: info ? info.m : '',
+        isSpace: false
+    });
+    redrawEpigraphyCanvas();
+    updatePinsUI();
+});
+
+function assignSignToLastPin() {
+    if (!epigraphyPins.length) return;
+    const chosenGlyph = document.getElementById('pin-sign-selector').value;
+    const info = SIGN_LOOKUP.get(chosenGlyph);
+    const last = epigraphyPins[epigraphyPins.length - 1];
+    if (!last.isSpace) {
+        last.glyph = chosenGlyph;
+        last.code = info ? info.c : '';
+        last.phonetic = info ? info.p : '';
+        last.meaning = info ? info.m : '';
+        redrawEpigraphyCanvas();
+        updatePinsUI();
+    }
+}
+
+function insertSpaceInPins() {
+    epigraphyPins.push({ isSpace: true });
+    updatePinsUI();
+}
+
+function undoLastPin() {
+    epigraphyPins.pop();
+    redrawEpigraphyCanvas();
+    updatePinsUI();
+}
+
+function clearEpigraphyPins() {
+    epigraphyPins = [];
+    redrawEpigraphyCanvas();
+    updatePinsUI();
+}
+
+function deletePinAt(idx) {
+    epigraphyPins.splice(idx, 1);
+    redrawEpigraphyCanvas();
+    updatePinsUI();
+}
+
+function computeRealTranslationFromPins() {
+    if (!epigraphyPins.length) {
+        return {
+            hiero: '',
+            phonetic: '—',
+            arabic: '—',
+            english: '—'
+        };
+    }
+
+    const hieroText = epigraphyPins.map(p => p.isSpace ? ' ' : p.glyph).join('').trim();
+    const segments = hieroText.split(/\s+/).filter(Boolean);
+
+    const phoneticSegments = segments.map(seg => {
+        const dictHit = matchWordInDictionary(seg);
+        if (dictHit) return dictHit.tr;
+        return Array.from(seg).map(ch => SIGN_LOOKUP.get(ch)?.p || ch).join('-');
+    });
+
+    const arabicSegments = segments.map(seg => {
+        const dictHit = matchWordInDictionary(seg);
+        if (dictHit) return dictHit.ar;
+        const signMeanings = Array.from(seg).map(ch => SIGN_LOOKUP.get(ch)?.m.split('(')[0].trim() || ch);
+        return `[${signMeanings.join(' + ')}]`;
+    });
+
+    const englishSegments = segments.map(seg => {
+        const dictHit = matchWordInDictionary(seg);
+        if (dictHit) return dictHit.en;
+        const signPhon = Array.from(seg).map(ch => SIGN_LOOKUP.get(ch)?.p || ch).join('-');
+        return `[${signPhon}]`;
+    });
+
+    const wholeDict = matchWordInDictionary(hieroText);
+
+    return {
+        hiero: hieroText,
+        phonetic: phoneticSegments.join(' | '),
+        arabic: wholeDict ? wholeDict.ar : arabicSegments.join(' • '),
+        english: wholeDict ? wholeDict.en : englishSegments.join(' • ')
+    };
+}
+
+function updatePinsUI() {
+    const listEl = document.getElementById('pins-list');
+    const lineEl = document.getElementById('transcribed-line');
+
+    if (!epigraphyPins.length) {
+        listEl.innerHTML = `<div style="text-align:center; padding:16px; color:var(--text-muted); font-size:0.84rem;">لم يتم وضع دبابيس بعد. انقر على النقش لإضافة علامة وربطها برمزها الصحيح.</div>`;
+        lineEl.textContent = '—';
+        document.getElementById('lab-live-phonetic').textContent = 'النطق الصوتي: —';
+        document.getElementById('lab-live-arabic').textContent = 'الترجمة العربية: —';
+        document.getElementById('lab-live-english').textContent = 'English Translation: —';
+        return;
+    }
+
+    listEl.innerHTML = epigraphyPins.map((p, i) => {
+        if (p.isSpace) {
+            return `
+                <div class="pin-row" style="border-style:dashed; border-color:var(--turquoise);">
+                    <span style="font-size:0.82rem; color:var(--turquoise); font-weight:700;">#${i + 1} • [فاصل بين كلمتين]</span>
+                    <button class="btn" style="padding:4px 8px; font-size:0.74rem;" onclick="deletePinAt(${i})">✕</button>
+                </div>
+            `;
+        }
+        return `
+            <div class="pin-row">
+                <div style="display:flex; align-items:center; gap:8px;">
+                    <span style="font-size:0.76rem; color:var(--text-muted); font-weight:700;">#${i + 1}</span>
+                    <span class="hiero" style="font-size:1.5rem; color:var(--gold-bright);">${p.glyph}</span>
+                    <div>
+                        <div style="font-size:0.8rem; font-weight:700; color:#fff;">${p.code} • <span class="translit">${p.phonetic}</span></div>
+                        <div style="font-size:0.74rem; color:var(--text-muted);">${p.meaning}</div>
+                    </div>
+                </div>
+                <button class="btn" style="padding:4px 8px; font-size:0.74rem;" onclick="deletePinAt(${i})">✕</button>
+            </div>
+        `;
+    }).join('');
+
+    const trResult = computeRealTranslationFromPins();
+    lineEl.textContent = trResult.hiero || '—';
+    document.getElementById('lab-live-phonetic').innerHTML = `النطق الصوتي: <span class="translit">${trResult.phonetic}</span>`;
+    document.getElementById('lab-live-arabic').textContent = `الترجمة العربية: ${trResult.arabic}`;
+    document.getElementById('lab-live-english').innerHTML = `English Translation: <span class="en-text">${trResult.english}</span>`;
+}
+
+function sendTranscriptionToAnalyzer() {
+    const trResult = computeRealTranslationFromPins();
+    if (!trResult.hiero) {
+        showToast('أضف رموزاً أولاً على الصورة');
+        return;
+    }
+    document.getElementById('hiero-textarea').value = trResult.hiero;
+    analyzeHieroText();
+    switchTab('tab-analyzer');
+    showToast('تم إرسال النص المُفرّغ إلى المحلل الصرفي');
+}
+
+/**
+ * ============================================================================
+ * 10. الاختبار التفاعلي السريع
+ * ============================================================================
+ */
+let quizScore = 0;
+let quizTotal = 0;
+let quizStreak = 0;
+let quizAnswered = false;
+
+function shuffleArray(arr) {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+}
+
+function generateQuizQuestion() {
+    quizAnswered = false;
+    document.getElementById('quiz-feedback').textContent = '';
+    const mode = document.getElementById('quiz-mode-select').value;
+    const optsContainer = document.getElementById('quiz-options');
+
+    if (mode === 'phonetic') {
+        const target = ALL_SIGNS[Math.floor(Math.random() * ALL_SIGNS.length)];
+        const correctLabel = `${target.c} — ${target.p} (${target.m.split('(')[0].trim()})`;
+        const distractors = shuffleArray(ALL_SIGNS.filter(s => s.g !== target.g))
+            .slice(0, 3)
+            .map(s => `${s.c} — ${s.p} (${s.m.split('(')[0].trim()})`);
+
+        document.getElementById('quiz-category-hint').textContent = `تصنيف المجموعة: ${target.catName}`;
+        document.getElementById('quiz-prompt-glyph').textContent = target.g;
+        document.getElementById('quiz-prompt-text').textContent = 'ما كود جاردنر وقيمة هذه العلامة؟';
+
+        const choices = shuffleArray([
+            { text: correctLabel, correct: true },
+            ...distractors.map(d => ({ text: d, correct: false }))
+        ]);
+        renderQuizOptions(choices, optsContainer);
+
+    } else if (mode === 'translation') {
+        const dict = getFullDictionary();
+        const target = dict[Math.floor(Math.random() * dict.length)];
+        const correctLabel = `${target.ar} (${target.tr})`;
+        const distractors = shuffleArray(dict.filter(d => d.ar !== target.ar))
+            .slice(0, 3)
+            .map(d => `${d.ar} (${d.tr})`);
+
+        document.getElementById('quiz-category-hint').textContent = `المجال: ${target.cat || 'مفردات'}`;
+        document.getElementById('quiz-prompt-glyph').textContent = target.h;
+        document.getElementById('quiz-prompt-text').textContent = 'ما المعنى الصحيح لهذه الكلمة أو العبارة الهيروغليفية؟';
+
+        const choices = shuffleArray([
+            { text: correctLabel, correct: true },
+            ...distractors.map(d => ({ text: d, correct: false }))
+        ]);
+        renderQuizOptions(choices, optsContainer);
+
+    } else {
+        const types = [
+            'أحادي الصوت (Uniliteral)',
+            'ثنائي الصوت (Biliteral)',
+            'ثلاثي الصوت (Triliteral)',
+            'مخصص (Determinative)',
+            'علامة رمزية (Ideogram)'
+        ];
+        const target = ALL_SIGNS[Math.floor(Math.random() * ALL_SIGNS.length)];
+        const correctType = types.includes(target.t) ? target.t : 'علامة رمزية (Ideogram)';
+        const distractors = shuffleArray(types.filter(t => t !== correctType)).slice(0, 3);
+
+        document.getElementById('quiz-category-hint').textContent = `كود العلامة: ${target.c}`;
+        document.getElementById('quiz-prompt-glyph').textContent = target.g;
+        document.getElementById('quiz-prompt-text').textContent = 'ما التصنيف الوظيفي لهذه العلامة؟';
+
+        const choices = shuffleArray([
+            { text: correctType, correct: true },
+            ...distractors.map(d => ({ text: d, correct: false }))
+        ]);
+        renderQuizOptions(choices, optsContainer);
+    }
+}
+
+function renderQuizOptions(choices, container) {
+    container.innerHTML = choices.map(ch => `
+        <button class="quiz-opt-btn" onclick="checkQuizAnswer(this, ${ch.correct})">${ch.text}</button>
+    `).join('');
+}
+
+function checkQuizAnswer(btnEl, isCorrect) {
+    if (quizAnswered) return;
+    quizAnswered = true;
+    quizTotal++;
+
+    const fb = document.getElementById('quiz-feedback');
+    document.querySelectorAll('.quiz-opt-btn').forEach(b => b.disabled = true);
+
+    if (isCorrect) {
+        quizScore++;
+        quizStreak++;
+        btnEl.classList.add('correct');
+        fb.style.color = '#34d399';
+        fb.textContent = 'أحسنت! إجابة موفقة ودقيقة ✨';
+    } else {
+        quizStreak = 0;
+        btnEl.classList.add('wrong');
+        fb.style.color = '#f87171';
+        fb.textContent = 'إجابة غير دقيقة — راجع المعطيات وانتقل للسؤال التالي';
+    }
+
+    document.getElementById('quiz-score').textContent = quizScore;
+    document.getElementById('quiz-total').textContent = quizTotal;
+    document.getElementById('quiz-streak').textContent = `${quizStreak} 🔥`;
+}
+
+/**
+ * ============================================================================
+ * 11. سجل ملوك مصر بالترتيب الزمني
+ * ============================================================================
+ */
+let activeEraId = KINGS_ERAS[0].id;
+let expandedDynastyKey = null;
+let selectedKingObj = null;
+
+function openKingsChronologyView() {
+    activeEraId = KINGS_ERAS[0].id;
+    expandedDynastyKey = `${KINGS_ERAS[0].id}-0`;
+    selectedKingObj = null;
+    document.getElementById('kings-search').value = '';
+    initKingsSection();
+    showToast('تم عرض تسلسل العصور بداية من العصر العتيق');
+}
+
+function initKingsSection() {
+    const tabsEl = document.getElementById('kings-eras-tabs');
+    tabsEl.innerHTML = KINGS_ERAS.map((era, index) => `
+        <button class="sub-tab-btn ${era.id === activeEraId ? 'active' : ''}" onclick="selectKingEra('${era.id}')">
+            ${index + 1}. ${era.name}
+        </button>
+    `).join('');
+    renderKingsEra();
+}
+
+function selectKingEra(eraId) {
+    activeEraId = eraId;
+    const era = KINGS_ERAS.find(e => e.id === eraId);
+    expandedDynastyKey = era && era.dynasties.length ? `${eraId}-0` : null;
+    selectedKingObj = null;
+    initKingsSection();
+}
+
+function toggleDynastyAccordion(key) {
+    expandedDynastyKey = (expandedDynastyKey === key) ? null : key;
+    renderKingsEra();
+}
+
+function selectKingSpotlight(king, dynastyCode, eraName) {
+    selectedKingObj = { ...king, dynastyCode, eraName };
+    renderKingsEra();
+    const spot = document.getElementById('king-detail-spotlight');
+    if (spot) spot.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function renderKingsEra() {
+    const q = (document.getElementById('kings-search').value || '').trim().toLowerCase();
+    const bannerEl = document.getElementById('kings-era-banner');
+    const dynContainer = document.getElementById('kings-dynasties-container');
+    const spotEl = document.getElementById('king-detail-spotlight');
+
+    const era = KINGS_ERAS.find(e => e.id === activeEraId) || KINGS_ERAS[0];
+
+    bannerEl.innerHTML = `
+        <div>
+            <div style="font-size:1.05rem; font-weight:800; color:var(--turquoise);">${era.name} <span style="font-size:0.84rem; color:var(--text-muted);">(${era.period})</span></div>
+            <div style="font-size:0.86rem; color:var(--text-papyrus); margin-top:4px;">${era.summary}</div>
+        </div>
+        <span class="badge-pill badge-gold">${era.dynasties.length} مجموعة أسرية</span>
+    `;
+
+    let dynastiesToRender = era.dynasties;
+    if (q) {
+        dynastiesToRender = era.dynasties
+            .map(d => ({
+                ...d,
+                kings: d.kings.filter(k =>
+                    k.ar.toLowerCase().includes(q) ||
+                    k.en.toLowerCase().includes(q) ||
+                    k.tr.toLowerCase().includes(q) ||
+                    k.bio.toLowerCase().includes(q) ||
+                    d.code.toLowerCase().includes(q)
+                )
+            }))
+            .filter(d => d.kings.length > 0 || d.code.toLowerCase().includes(q));
+    }
+
+    if (!dynastiesToRender.length) {
+        dynContainer.innerHTML = `<div style="text-align:center; padding:20px; color:var(--text-muted);">لا توجد نتائج مطابقة في هذا العصر.</div>`;
+    } else {
+        dynContainer.innerHTML = dynastiesToRender.map((dyn, dIdx) => {
+            const dKey = `${era.id}-${dIdx}`;
+            const isOpen = q ? true : (expandedDynastyKey === dKey);
+            return `
+                <div class="dynasty-card">
+                    <div class="dynasty-header" onclick="toggleDynastyAccordion('${dKey}')">
+                        <div>
+                            <div style="font-size:0.98rem; font-weight:800; color:var(--gold-bright);">
+                                ${isOpen ? '▾' : '▸'} ${dyn.code} <span style="font-size:0.8rem; color:var(--text-muted);">(${dyn.period})</span>
+                            </div>
+                            <div style="font-size:0.82rem; color:var(--text-muted); margin-top:2px;">${dyn.note}</div>
+                        </div>
+                        <span class="badge-pill">${dyn.kings.length} ملوك (اضغط للفتح/الإغلاق)</span>
+                    </div>
+
+                    ${isOpen ? `
+                        <div class="kings-grid">
+                            ${dyn.kings.map((k, kIdx) => {
+                                const isSelected = selectedKingObj && selectedKingObj.ar === k.ar;
+                                return `
+                                    <div class="king-item ${isSelected ? 'selected' : ''}" onclick='selectKingSpotlight(${JSON.stringify(k).replace(/'/g, "&#39;")}, "${dyn.code.replace(/"/g, "&quot;")}", "${era.name.replace(/"/g, "&quot;")}")'>
+                                        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                                            <span style="font-size:0.75rem; color:var(--turquoise); font-weight:800;">#${kIdx + 1}</span>
+                                            <span class="hiero" style="font-size:1.45rem; color:var(--gold-bright);">${k.h}</span>
+                                        </div>
+                                        <div style="font-size:0.95rem; font-weight:800; color:#fff; margin-top:4px;">${k.ar}</div>
+                                        <div style="font-size:0.8rem; color:#cbd5e1;">الاسم الإنجليزي: <span class="en-text">${k.en}</span></div>
+                                        <div style="font-size:0.78rem; color:var(--turquoise); margin-top:2px;">النسخ الصوتي: <span class="translit">${k.tr}</span></div>
+                                        <div style="font-size:0.72rem; color:var(--text-muted); margin-top:6px;">اضغط لعرض النبذة وأهم المعلومات</div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+        }).join('');
+    }
+
+    if (selectedKingObj) {
+        spotEl.innerHTML = `
+            <div class="detail-spotlight-box">
+                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; padding-bottom:10px; border-bottom:1px solid rgba(255,255,255,0.08);">
+                    <div>
+                        <span class="badge-pill badge-gold">${selectedKingObj.eraName} • ${selectedKingObj.dynastyCode}</span>
+                        <h3 style="font-size:1.2rem; font-weight:800; color:var(--gold-bright); margin-top:6px;">${selectedKingObj.ar}</h3>
+                        <div style="font-size:0.86rem; color:#cbd5e1;">الاسم بالإنجليزية: <span class="en-text">${selectedKingObj.en}</span> • النسخ الصوتي: <span class="translit" style="color:var(--turquoise);">${selectedKingObj.tr}</span></div>
+                    </div>
+                    <div class="hiero" style="font-size:2.1rem; color:var(--gold-bright); background:var(--bg-surface); padding:8px 16px; border-radius:14px; border:1px solid rgba(212,175,55,0.35);">
+                        ${selectedKingObj.h}
+                    </div>
+                </div>
+                <p style="font-size:0.92rem; line-height:1.75; color:var(--text-papyrus); margin-top:12px;">
+                    <strong>نبذة وأهم المعلومات:</strong> ${selectedKingObj.bio}
+                </p>
+            </div>
+        `;
+    } else {
+        spotEl.innerHTML = '';
+    }
+}
+
+document.getElementById('kings-search').addEventListener('input', renderKingsEra);
+
+/**
+ * ============================================================================
+ * 12. أهم ملكات مصر الفرعونية
+ * ============================================================================
+ */
+let selectedQueenIndex = null;
+
+function focusQueensList() {
+    renderQueens();
+    showToast('تم عرض قائمة أهم ملكات مصر الفرعونية');
+}
+
+function selectQueen(idx) {
+    selectedQueenIndex = idx;
+    renderQueens();
+    const spot = document.getElementById('queen-detail-spotlight');
+    if (spot) spot.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function renderQueens() {
+    const q = (document.getElementById('queens-search').value || '').trim().toLowerCase();
+    const grid = document.getElementById('queens-grid');
+    const spot = document.getElementById('queen-detail-spotlight');
+
+    const filtered = FAMOUS_QUEENS.filter(queen =>
+        !q ||
+        queen.name.toLowerCase().includes(q) ||
+        queen.en.toLowerCase().includes(q) ||
+        queen.dynasty.toLowerCase().includes(q) ||
+        queen.title.toLowerCase().includes(q) ||
+        queen.story.toLowerCase().includes(q)
+    );
+
+    if (selectedQueenIndex !== null && FAMOUS_QUEENS[selectedQueenIndex]) {
+        const activeQ = FAMOUS_QUEENS[selectedQueenIndex];
+        spot.innerHTML = `
+            <div class="detail-spotlight-box" style="margin-bottom:16px;">
+                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; padding-bottom:10px; border-bottom:1px solid rgba(255,255,255,0.08);">
+                    <div>
+                        <span class="badge-pill">الأسرة: ${activeQ.dynasty}</span>
+                        <h3 style="font-size:1.2rem; font-weight:800; color:var(--gold-bright); margin-top:6px;">${activeQ.name} <span style="font-size:0.88rem; color:#cbd5e1;">(<span class="en-text">${activeQ.en}</span>)</span></h3>
+                        <div style="font-size:0.84rem; color:var(--turquoise); font-weight:700;">${activeQ.title}</div>
+                    </div>
+                    <div class="hiero" style="font-size:1.9rem; color:var(--gold-bright); background:var(--bg-surface); padding:8px 16px; border-radius:14px; border:1px solid rgba(212,175,55,0.35);">
+                        ${activeQ.hiero}
+                    </div>
+                </div>
+                <p style="font-size:0.92rem; line-height:1.75; color:var(--text-papyrus); margin-top:12px;">
+                    <strong>نبذة وقصتها:</strong> ${activeQ.story}
+                </p>
+            </div>
+        `;
+    } else {
+        spot.innerHTML = '';
+    }
+
+    if (!filtered.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:20px; color:var(--text-muted);">لا توجد ملكات مطابقة لبحثك.</div>`;
+        return;
+    }
+
+    grid.innerHTML = filtered.map(queen => {
+        const realIdx = FAMOUS_QUEENS.findIndex(item => item.name === queen.name);
+        return `
+            <div class="profile-card" onclick="selectQueen(${realIdx})">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                    <span class="badge-pill">${queen.dynasty}</span>
+                    <span class="hiero" style="font-size:1.45rem; color:var(--gold-bright);">${queen.hiero}</span>
+                </div>
+                <div style="font-size:1.05rem; font-weight:800; color:#fff;">${queen.name} <span style="font-size:0.8rem; color:#cbd5e1;">(<span class="en-text">${queen.en}</span>)</span></div>
+                <div style="font-size:0.82rem; color:var(--turquoise); font-weight:700;">${queen.title}</div>
+                <p style="font-size:0.84rem; color:var(--text-muted); line-height:1.6;">${queen.story}</p>
+                <div style="font-size:0.74rem; color:var(--gold-bright); margin-top:auto;">اضغط لعرض النبذة الكاملة والأسرة</div>
+            </div>
+        `;
+    }).join('');
+}
+
+document.getElementById('queens-search').addEventListener('input', renderQueens);
+
+/**
+ * ============================================================================
+ * 13. الآلهة وأفلام AI وكورس الهيروغليفية
+ * ============================================================================
+ */
+function renderDeities() {
+    const q = (document.getElementById('deities-search').value || '').trim().toLowerCase();
+    const grid = document.getElementById('deities-grid');
+    const list = DEITIES_DATA.filter(d =>
+        !q ||
+        d.name.toLowerCase().includes(q) ||
+        d.domain.toLowerCase().includes(q) ||
+        d.desc.toLowerCase().includes(q)
+    );
+    grid.innerHTML = list.map(d => `
+        <div class="profile-card" onclick="openInAnalyzer('${d.hiero}')">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-size:1.08rem; font-weight:800; color:var(--gold-bright);">${d.name}</span>
+                <span class="hiero" style="font-size:1.9rem; color:var(--gold-bright);">${d.hiero}</span>
+            </div>
+            <div style="font-size:0.82rem; color:var(--turquoise); font-weight:700;">${d.domain}</div>
+            <p style="font-size:0.85rem; color:var(--text-papyrus); line-height:1.65;">${d.desc}</p>
+        </div>
+    `).join('');
+}
+
+document.getElementById('deities-search').addEventListener('input', renderDeities);
+
+let aiFilmsStore = JSON.parse(localStorage.getItem('medu_netjer_ai_films') || 'null') || AI_FILMS_DATA;
+
+function renderAiFilms() {
+    const grid = document.getElementById('ai-films-grid');
+    grid.innerHTML = aiFilmsStore.map(film => `
+        <div class="profile-card" style="cursor:default;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                <span class="badge-pill badge-gold">${film.era}</span>
+                <button class="btn" style="padding:4px 9px; font-size:0.74rem;" onclick="setFilmVideoUrl('${film.id}')">🔗 ربط فيديو AI</button>
+            </div>
+            <div style="font-size:1.04rem; font-weight:800; color:#fff;">${film.title}</div>
+            <p style="font-size:0.84rem; color:var(--text-muted); line-height:1.65;">${film.synopsis}</p>
+            <div class="video-box">
+                ${film.videoUrl
+                    ? `<video src="${film.videoUrl}" controls style="width:100%; max-height:220px; display:block;"></video>`
+                    : `<div class="video-placeholder">🎬 لم يُربط رابط فيديو بعد — اضغط «ربط فيديو AI» لإضافة رابط MP4 للعرض المباشر</div>`
+                }
+            </div>
+        </div>
+    `).join('');
+}
+
+function setFilmVideoUrl(filmId) {
+    const url = prompt('أدخل رابط الفيديو القصير (MP4):');
+    if (url === null) return;
+    aiFilmsStore = aiFilmsStore.map(f => f.id === filmId ? { ...f, videoUrl: url.trim() } : f);
+    localStorage.setItem('medu_netjer_ai_films', JSON.stringify(aiFilmsStore));
+    renderAiFilms();
+    showToast('تم تحديث رابط الفيلم');
+}
+
+let activeCourseLevel = 1;
+let passedCourseLevels = JSON.parse(localStorage.getItem('medu_netjer_course_passed') || '[]');
+
+function updateCourseBadge() {
+    document.getElementById('course-progress-badge').textContent = `المستويات المجتازة: ${passedCourseLevels.length} / ${COURSE_LEVELS.length}`;
+}
+
+function renderCourse() {
+    updateCourseBadge();
+    const tabsEl = document.getElementById('course-levels-tabs');
+    tabsEl.innerHTML = COURSE_LEVELS.map(lv => {
+        const passed = passedCourseLevels.includes(lv.level);
+        return `
+            <button class="sub-tab-btn ${lv.level === activeCourseLevel ? 'active' : ''}" onclick="selectCourseLevel(${lv.level})">
+                المستوى ${lv.level} ${passed ? '✓' : ''}
+            </button>
+        `;
+    }).join('');
+
+    const current = COURSE_LEVELS.find(l => l.level === activeCourseLevel) || COURSE_LEVELS[0];
+    const isPassed = passedCourseLevels.includes(current.level);
+
+    document.getElementById('course-level-content').innerHTML = `
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:14px;">
+            <div>
+                <h3 style="font-size:1.1rem; font-weight:800; color:var(--gold-bright);">${current.title}</h3>
+                <div style="font-size:0.84rem; color:var(--text-muted);">${current.subtitle}</div>
+            </div>
+            ${isPassed ? `<span class="level-passed-tag">✓ مستوى مجتاز</span>` : ''}
+        </div>
+
+        ${current.lectures.map(lec => `
+            <div class="lecture-card">
+                <div class="hiero" style="font-size:1.85rem; color:var(--gold-bright); margin-bottom:6px;">${lec.h}</div>
+                <div style="font-size:0.95rem; font-weight:800; color:#fff;">${lec.ar} — <span class="en-text">${lec.en}</span></div>
+                <div style="font-size:0.84rem; color:var(--turquoise); margin:4px 0;">النسخ الصوتي: <span class="translit">${lec.tr}</span></div>
+                <p style="font-size:0.85rem; color:var(--text-papyrus); line-height:1.7;">${lec.note}</p>
+            </div>
+        `).join('')}
+
+        <div class="detail-spotlight-box" style="margin-top:16px;">
+            <div style="font-size:0.95rem; font-weight:800; color:var(--turquoise); margin-bottom:8px;">📝 اختبار اجتياز المستوى ${current.level}</div>
+            <div style="font-size:0.92rem; font-weight:700; color:#fff; margin-bottom:10px;">${current.quiz.q}</div>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+                ${current.quiz.opts.map((opt, oIdx) => `
+                    <button class="quiz-opt-btn" style="text-align:right;" onclick="checkCourseQuiz(${current.level}, ${oIdx}, ${current.quiz.ans})">${opt}</button>
+                `).join('')}
+            </div>
+            <div id="course-quiz-msg" style="margin-top:10px; font-weight:700;"></div>
+        </div>
+    `;
+}
+
+function selectCourseLevel(lv) {
+    activeCourseLevel = lv;
+    renderCourse();
+}
+
+function checkCourseQuiz(levelNum, chosenIdx, correctIdx) {
+    const msgEl = document.getElementById('course-quiz-msg');
+    if (chosenIdx === correctIdx) {
+        if (!passedCourseLevels.includes(levelNum)) {
+            passedCourseLevels.push(levelNum);
+            localStorage.setItem('medu_netjer_course_passed', JSON.stringify(passedCourseLevels));
+        }
+        msgEl.style.color = '#34d399';
+        msgEl.textContent = 'ممتاز! إجابة صحيحة وتم تسجيل اجتياز المستوى ✨';
+        updateCourseBadge();
+        renderCourse();
+    } else {
+        msgEl.style.color = '#f87171';
+        msgEl.textContent = 'حاول مرة أخرى، راجع الشرح أعلاه بدقة.';
+    }
+}
+
+/**
+ * ============================================================================
+ * 14. التهيئة الأولية عند فتح الصفحة
+ * ============================================================================
+ */
+window.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('home-signs-count').textContent = ALL_SIGNS.length;
+    document.getElementById('home-dict-count').textContent = FULL_STATIC_DICTIONARY.length + customEntries.length;
+
+    initGardinerBoard();
+    renderDictionary();
+    populatePinSignSelector();
+    loadSampleStela();
+    applyEpigraphyFilters();
+    generateQuizQuestion();
+    initKingsSection();
+    renderQueens();
+    renderDeities();
+    renderAiFilms();
+    renderCourse();
+});
+</script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js');
+    });
+  }
+</script>
+</body>
+</html>
